@@ -1,0 +1,506 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FitFlat manual</title><link rel="icon" href="../icon.png">
+<style>:root{color-scheme:light dark;--ink:#1D2129;--mute:#6B7280;--line:#E3E6EB;--bg:#fff;--fill:#F3F4F6;--accent:#0A6CFF}@media (prefers-color-scheme:dark){:root{--ink:#E8EAEE;--mute:#9AA1AC;--line:#2F343D;--bg:#16181C;--fill:#1F2228;--accent:#3D8BFF}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}main{max-width:820px;margin:0 auto;padding:32px 24px 80px}
+h1{font-size:30px;letter-spacing:-.02em}h2{margin-top:2.2em;padding-top:.6em;border-top:1px solid var(--line)}h3{margin-top:1.6em}a{color:var(--accent)}code{background:var(--fill);padding:1px 5px;border-radius:5px;font-size:.92em}
+pre{background:var(--fill);padding:12px 14px;border-radius:10px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.top{display:flex;gap:14px;align-items:center;font-size:14px}.top img{width:28px;height:28px;border-radius:7px}.top span{flex:1}</style></head>
+<body><main><div class="top"><img src="../icon.png" alt=""><span>FitFlat</span><a href="./">English</a><a href="de.html">Deutsch</a><a href="../">Open FitFlat</a></div><h1>FitFlat — Manual</h1>
+<p><strong><a href="MANUAL.de.md">Deutsche Version</a></strong></p>
+<p>FitFlat is a browser tool for making bicycle frame protection film. You draw the decals directly on a 3D frame, usually a 3D scan of the real frame; the tool unwraps each one flat without distortion, packs the pieces on a sheet and exports an SVG for your plotter or cutter.</p>
+<p>Open <code>index.html</code> in a current browser (Chrome, Edge, Safari, Firefox). Nothing to install. Your work stays on your computer.</p>
+<hr>
+<p>The <strong>?</strong> button at the top starts a short tour that points at the main controls: the 3D view, Draw, Edit and the three tabs Decals, View and Sheet. It appears by itself on your first visit.</p>
+<h2>Contents</h2>
+<ul>
+<li><a href="#quick-start-with-a-scan">Quick start with a scan</a></li>
+</ul>
+<ol>
+<li><a href="#1-the-screen">The screen</a></li>
+<li><a href="#2-getting-a-frame">Getting a frame</a></li>
+<li><a href="#3-moving-around-the-3d-view">Moving around the 3D view</a></li>
+<li><a href="#4-drawing-decals">Drawing decals</a></li>
+<li><a href="#5-editing-points">Editing points</a></li>
+<li><a href="#6-moving-turning-and-sizing">Moving, turning and sizing</a></li>
+<li><a href="#7-mirror-mode">Mirror mode</a></li>
+<li><a href="#8-knife">Knife</a></li>
+<li><a href="#9-combining-decals">Combining decals</a></li>
+<li><a href="#10-importing-svg-artwork">Importing SVG artwork</a></li>
+<li><a href="#11-the-decal-list">The decal list</a></li>
+<li><a href="#12-sheet-and-export">Sheet and export</a></li>
+<li><a href="#13-saving-projects">Saving projects</a></li>
+<li><a href="#14-panels-and-language">Panels and language</a></li>
+<li><a href="#15-keyboard-shortcuts">Keyboard shortcuts</a></li>
+<li><a href="#16-tips-and-troubleshooting">Tips and troubleshooting</a></li>
+</ol>
+<hr>
+<h2>Quick start with a scan</h2>
+<ol>
+<li><strong>Export</strong> the scan from your scanner software as <strong>STL</strong> in millimetres (settings for EXStar Hub and others: <a href="#preparing-the-model-export-settings">Preparing the model</a>).</li>
+<li><strong>Open</strong> it in FitFlat, pick <strong>Millimetres</strong>, press <strong>Auto-align</strong>, and tick <strong>Make symmetric</strong> if you want both sides identical. Then <strong>Open model</strong>.</li>
+<li><strong>Draw</strong> the decals on the frame (key <strong>D</strong>). With <strong>Mirror</strong> on, the other side follows.</li>
+<li>Check the <strong>stretch</strong> colours. Where a piece is red, add the suggested V-notches on the Sheet tab.</li>
+<li>On the <strong>Sheet</strong> tab pick your film and sheet size, then <strong>Download SVG</strong> (or <strong>DXF</strong>) for your plotter.</li>
+</ol>
+<p>No scan yet? <strong>Frame from geometry</strong> builds a frame from a brand&#39;s geometry chart (<a href="#build-a-frame-from-geometry">section 2</a>).</p>
+<hr>
+<h2>1. The screen</h2>
+<ul>
+<li><strong>Top bar</strong> — the <strong>project name</strong>: click it for the project menu (<em>New project</em>, <em>Open a saved project…</em>, <em>Save</em>, <em>Save as a new project</em>, <em>Rename…</em>, <em>Open a project file (.json)…</em>, <em>Download the project file</em>, <em>Manage projects and templates…</em>); the model and its size show below it. On the right: <strong>Import</strong> (a 3D model or scan, SVG artwork as decals, or a reference photo), <strong>Frame</strong> (build a frame from geometry), <strong>Open</strong> (your saved projects, Ctrl+O), <strong>Save</strong> (its arrow: <em>Save as a new project</em>, <em>Rename…</em>, <em>Download the project file</em>), <strong>Settings</strong> (language, appearance — same as your system, light or dark — panel layout, tips on or off, model units) and <strong>?</strong> (the <em>Walkthrough</em> again, or the <em>Manual</em>).</li>
+<li><strong>Tools panel</strong> (left) — <em>Draw</em>, <em>Edit</em>, <em>Knife</em>.</li>
+<li><strong>Tool options</strong> (top) — undo/redo and the options of the current tool, plus <em>Mirror</em>.</li>
+<li><strong>Tips</strong> (bottom left) — tells you what the next click does. Turn them off or on in <strong>Settings</strong>.</li>
+<li><strong>Sidebar</strong> (right), with three tabs, so the 3D view stays clear:<ul>
+<li><strong>Decals</strong> — the decal list; in Edit mode also <strong>Selected decal</strong> (typed move, tube-end gaps, turn, size, offset, snapping, Save to library) and <strong>Points</strong> (point types and point tools, <em>Move along</em>, <em>Turn around</em>); and <strong>History</strong>.</li>
+<li><strong>View</strong> — <em>Look from</em>, <em>Turn</em>, <em>Ortho</em>, <em>Fit</em>, <em>Stretch</em>, frame opacity, <em>Grid</em>, <em>Reference image</em> and <em>Saved views</em>.</li>
+<li><strong>Sheet</strong> — the cut sheet preview, <em>Sizes</em>, <em>Film</em>, sheet settings and <em>Download SVG / DXF</em>.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2>2. Getting a frame</h2>
+<h3>Open your own model</h3>
+<p><strong>Open</strong> a <code>.glb</code>, <code>.gltf</code>, <code>.obj</code> or <code>.stl</code> file, or drop it onto the 3D view. A <strong>Check the model size</strong> window shows a 3D preview of the model as it will open (front of the bike to the right, standing upright; drag to look around) and its size in millimetres, centimetres, metres and inches, with the detected unit marked — pick the one that gives the real size. If it lies wrong, turn it with <strong>X</strong>, <strong>Y</strong>, <strong>Z</strong> (90° each, red, green, blue as in Blender) or press <strong>Upright</strong> (longest side along the bike, thinnest across it); <strong>Reset</strong> goes back to the file&#39;s own orientation. The sizes update as you turn it, and the model opens the way the preview shows it. Everything (decals, stretch, the cut sheet) is measured from it, and a wrong unit also makes zooming feel wrong. You can change it later with <em>Model units</em> in the top bar. STL files are read Z-up, the way Blender and CAD programs export them.</p>
+<p><strong>Scans: Auto-align.</strong> A scan (EXStar Hub, Artec, Polycam …) is rarely straight, and its bounding box is not centred on the frame, so mirrored decals land a little off. Press <strong>Auto-align</strong>: FitFlat finds the frame&#39;s real centre plane by matching the two sides (small one-sided parts like the derailleur hanger, brake mount or cable ports are ignored), straightens the frame, puts the front to the right and the BB down, and levels it along the chainstays. Mirroring then uses that plane, not the middle of the box. Check the preview: if the front or the bottom is the wrong way round, turn it with <strong>Z</strong> (twice) or <strong>X</strong> (twice). The scan&#39;s triangles do not need to match left and right; mirrored decals are laid onto the surface on the other side.</p>
+<p><strong>Make symmetric</strong> (appears after Auto-align): keeps one half of the scan, the non-drive or the drive side, and mirrors it to the other side, so both sides are exactly the same. Mirrored decals and their cut pieces then match exactly, and scan noise cannot make the two pieces differ. Parts that exist on one side only are copied from the kept half or disappear, so keep the side that is closest to what the film has to cover.</p>
+<p>The real frame model gives the most accurate production patterns.</p>
+<h3>Preparing the model (export settings)</h3>
+<p><strong>Position:</strong> the frame standing as it rides, front (head tube and fork) towards <strong>+X</strong>, drive side (chainring) towards <strong>−Y</strong>, centre plane of the frame at Y = 0. In Blender and Plasticity that is the bike seen from the side in the <em>Front</em> view. Facing another way still works; only the first view changes.</p>
+<p><strong>Up axis:</strong> FitFlat reads <code>.glb</code>/<code>.gltf</code> and <code>.obj</code> as <strong>Y up</strong> (the usual standard) and <code>.stl</code> as <strong>Z up</strong>. If the size shown at the top has height and width swapped, the model came in lying on its side: export again with the right up axis.</p>
+<p><strong>Only the frame:</strong> export the frame (and fork) as one object, without wheels, components or a floor. Leave out one-sided parts if you can (derailleur hanger, disc mount): they move the middle that <strong>Plane: auto</strong> mirrors around.</p>
+<p><strong>Plasticity</strong> — <em>File › Export</em>, <em>Wavefront OBJ (.obj)</em>:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Setting for FitFlat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Topology</td>
+<td><strong>Tris</strong></td>
+</tr>
+<tr>
+<td>Face Angle Tolerance</td>
+<td><strong>0.15</strong> (high poly)</td>
+</tr>
+<tr>
+<td>Edge Angle Tolerance</td>
+<td><strong>0.15</strong></td>
+</tr>
+<tr>
+<td>Face Plane Tolerance</td>
+<td><strong>0.005</strong> (cm, = 0.05 mm)</td>
+</tr>
+<tr>
+<td>Max Width</td>
+<td>about <strong>0.4</strong> cm (4 mm, the size FitFlat works with)</td>
+</tr>
+<tr>
+<td>Simplify Radial Surfaces</td>
+<td>on (even rings around tubes)</td>
+</tr>
+<tr>
+<td>Remove Small Features</td>
+<td>off</td>
+</tr>
+<tr>
+<td>Up Axis</td>
+<td><strong>Y</strong></td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>1, then pick the unit in FitFlat&#39;s <em>Check the model size</em> window</td>
+</tr>
+</tbody></table>
+<p><strong>EXStar Hub (Einstar scanners)</strong> — scans come in whatever position the scan ended, so line the frame up first, then export STL:</p>
+<ol>
+<li><strong>Clean up:</strong> remove the stand, turntable, floor and floating bits; fill small holes in the tubes (a hole where a decal goes breaks that decal).</li>
+<li><strong>Simplify</strong> (<em>Mesh Editing › Simplification</em>, 0–99 % fewer triangles): aim for about 300,000–500,000 triangles. A scan of a few million triangles needs a high value (around 85–90); check that tube edges stay round.</li>
+<li><strong>Align</strong> (<em>Align</em>: type the <em>Rotation</em>/<em>Offset</em> and <em>Move to</em>, or <em>3-2-1 alignment</em> with a plane, line and point): frame standing as it rides, <strong>Z up</strong>, front towards <strong>+X</strong>, drive side towards <strong>−Y</strong>, centre plane at Y = 0. Turn on the global coordinate system to see the axes (red X, green Y, blue Z). You can also skip this step and press <strong>Auto-align</strong> when you open the scan in FitFlat; it finds the centre plane more precisely than lining it up by eye.</li>
+<li><strong>Export</strong> as <strong>STL</strong> (FitFlat reads STL with Z up), and pick <strong>Millimetres</strong> in FitFlat&#39;s <em>Check the model size</em>. OBJ works too, but FitFlat reads OBJ with Y up, so the frame would come in lying down.</li>
+</ol>
+<p><strong>Blender</strong> — <em>File › Export › glTF 2.0</em>, format <em>glTF Binary (.glb)</em>: <em>Include › Selected Objects</em>, <em>Transform › +Y Up</em> on (default), <em>Mesh › Apply Modifiers</em> on. Or <em>Wavefront (.obj)</em> with <em>Up: Y</em>, <em>Forward: −Z</em> (defaults). Apply rotation and scale first (Ctrl+A).</p>
+<p><strong>CAD (SolidWorks, Fusion, Onshape, Rhino)</strong> — export STL or OBJ with a fine surface deviation (chord tolerance about <strong>0.05 mm</strong>, angle about <strong>10°</strong>) and, if offered, a maximum edge length of about 4 mm.</p>
+<p><strong>How many triangles:</strong> 50,000–300,000, evenly spread, is ideal. Round tubes need at least <strong>32 sides</strong> around (64 is better); long thin triangles from CAD hurt accuracy more than a low count. FitFlat splits large triangles down to about 4 mm itself (up to 400,000). Up to about 500,000 triangles runs smoothly; above about 2 million the browser can run out of memory. Thin out 3D scans to about 300,000–500,000 first (Blender: <em>Decimate</em> or <em>Remesh</em>).</p>
+<h3>Build a frame from geometry</h3>
+<p><strong>Frame from geometry</strong> builds a frame from numbers:</p>
+<ul>
+<li>Pick a <strong>preset</strong> (road, endurance, gravel, MTB, carbon and aero types) and a <strong>size</strong>, or type your own values: stack, reach, head and seat angles, head tube, seat tube, top tube slope, chainstay, BB drop, front-centre or fork length and offset.</li>
+<li><strong>Tube shape and diameters</strong> — round, carbon oval or aero, the section from circle to square, and every tube diameter.</li>
+<li><strong>Paste a geometry chart</strong> — copy the geometry table from a brand website and paste it; the sizes and measurements are recognised and saved as your own preset.</li>
+<li>The <em>Resulting frame</em> line shows wheelbase, front-centre, effective top tube and trail as a check.</li>
+<li><strong>Move my decals onto the new frame</strong> keeps your work when you change the size.</li>
+<li>The frame is built as <strong>one closed surface</strong>: the tubes flow into each other with rounded joints, like a welded or moulded frame, instead of being separate tubes pushed into each other. The head tube always stands above the top tube. The fork is one piece: a crown that continues the head tube&#39;s shape below a small headset gap, with the legs sweeping out of it and thinning towards the axle. On each side the chainstay and seat stay are one smooth V that turns just behind the rear axle. <strong>Joint radius (mm)</strong> sets how round those joints are (default 8; 0 gives the tightest the surface allows). <strong>Surface</strong> sets the triangle size: <em>Fine (1.5 mm)</em>, <em>Normal (2.5 mm)</em> or <em>Draft (3.5 mm)</em>; finer follows the joints more closely but takes longer to build. Tube ends get a small rounded edge. <em>Separate tubes</em> builds the old way, one tube per part, which is fastest.</li>
+</ul>
+<p>Use a generated frame for layout and sizing; for production cuts use the real frame model.</p>
+<p><strong>New</strong> starts over with the start frame.</p>
+<hr>
+<h2>3. Moving around the 3D view</h2>
+<ul>
+<li><strong>Turn:</strong> drag the background, or hold Alt or Space and drag (also over the model).</li>
+<li><strong>Pan:</strong> right-drag.</li>
+<li><strong>Zoom:</strong> scroll — it zooms around the point under the cursor — or middle-drag. A trackpad pinch zooms too.</li>
+<li><strong>Precision:</strong> hold <strong>Alt</strong> while scrolling, turning or sliding the view, and it moves at a fifth of the speed. (In Edit with a decal selected, Alt + scroll sizes the decal instead.)</li>
+<li><strong>View panel:</strong> <em>Look from</em> Front, Back, Left, Right, Top, Bottom; <em>Turn</em> by 45°; and <strong>Saved views</strong> (turn the model to an angle you like and click <em>Save view</em>).</li>
+<li><strong>Ortho</strong> switches to an orthographic view (no perspective) — good with the axis views for exact layouts.</li>
+<li><strong>Grid</strong> shows a grid and can snap points to it (2.5D: the grid sets the position in the plane, the frame surface gives the depth). Set the step, the plane and <em>Snap</em> in the Grid part of the View panel.</li>
+<li><strong>Frame opacity</strong> makes the frame see-through so you can see decals on the far side (Alt+Z toggles).</li>
+<li><strong>Fit</strong> shows the whole frame.</li>
+</ul>
+<p>Z is the vertical axis. X runs front to back along the bike, Y side to side.</p>
+<h3>Reference image</h3>
+<p>In the View panel, <strong>Reference image → Load…</strong> puts a photo of the real frame over the view, with <strong>Adjust</strong> on: drag the photo to move it, scroll over it to size it (hold <strong>Alt</strong> for fine steps), turn it by the round handle above it or type an exact angle in the <strong>°</strong> box (arrow keys in the box: 0.5°, Shift: 5°), and nudge it with the arrow keys. <strong>Fit</strong> brings the whole photo back into view when it is bigger than the screen. Switch <strong>Adjust</strong> off to turn and zoom the model behind the photo again, and set its opacity with the slider. Then fix it in place:</p>
+<ul>
+<li><strong>Stick to model</strong> projects the photo onto the frame from that view, so it stays on the tubes when you turn the model. Good for tracing paint lines, logos and cable ports.</li>
+<li><strong>Stick as plane</strong> stands the photo in the scene as a flat board through the middle of the model, facing the view it was lined up in. Good for a side photo you want to compare against from other angles.</li>
+</ul>
+<p><strong>Unstick</strong> goes back to the view the photo was lined up in and turns Adjust on again; <strong>Remove</strong> clears it.</p>
+<hr>
+<h2>4. Drawing decals</h2>
+<p>Choose <strong>Draw</strong>. The shape buttons are <strong>Pen</strong>, <strong>Rect</strong>, <strong>Circle</strong>, <strong>Polygon</strong> and <strong>Pill</strong>.</p>
+<h3>Pen</h3>
+<ul>
+<li><strong>Click</strong> on the model to place points. By default points join with straight lines (<em>Straight</em>); choose <em>Curved</em> for smooth curves. You can double-click a point later to switch it between curve and corner.</li>
+<li><strong>Press and drag</strong> to sketch a freehand outline.</li>
+<li><strong>Close the shape</strong> by clicking the yellow first point, pressing Enter, or <em>Close shape</em>. Esc stops drawing and leaves the line open; click it later to continue.</li>
+<li><strong>Start off the model:</strong> click next to the model and keep clicking around the tube, on or off it. The line is drawn in the view and, when you close it, projected onto the visible surface. Where the line runs off the model the decal follows the tube&#39;s edge. Dragging off the model draws freehand and does not turn the view; use Space + drag to turn it while drawing. Backspace removes the last point, Esc cancels.</li>
+</ul>
+<h3>Rect, Circle, Polygon</h3>
+<ul>
+<li><strong>Drag</strong> to draw. The size in mm is shown while you drag.</li>
+<li>Rect: Shift makes a square, Alt draws from the centre. Circle: Shift drags from edge to edge. Polygon: set the number of <strong>Sides</strong> (3–64); the drag direction sets the rotation.</li>
+<li><strong>r</strong> rounds the corners of rectangles and polygons.</li>
+<li><strong>Pill</strong> (a stadium with round ends): drag its length and width (Alt from the centre), or set <strong>L × W</strong> in mm in the toolbar and click on the model to place one at exactly that size.</li>
+<li>Shapes are projected from your view onto the surface — turn the view to line them up with a tube. They may extend past the tube; the decal stops at the tube&#39;s edge.</li>
+<li><strong>Centre on mirror</strong> (mirror mode only) snaps the shape&#39;s centre onto the centre plane, so it sits exactly in the middle.</li>
+</ul>
+<p>After drawing, each decal is unwrapped flat automatically. The stretch badge in the list tells you how well it lies.</p>
+<hr>
+<h2>5. Editing points</h2>
+<p>Choose <strong>Edit</strong> and click a decal to select it.</p>
+<h3>Selecting</h3>
+<ul>
+<li>Click a point to select it. Shift-click adds or removes points; Shift-drag draws a selection box. Ctrl+A selects all points of the decal.</li>
+<li><strong>F</strong> zooms to the selection.</li>
+</ul>
+<h3>Changing the outline</h3>
+<ul>
+<li><strong>Drag</strong> points to move them; hold Shift for fine moves; arrow keys nudge.</li>
+<li><strong>Ctrl-click</strong> on the line or the model adds a point; <strong>Alt-click</strong> a point deletes it.</li>
+<li>Drop a point onto its neighbour to merge them, or select several and press <strong>M</strong> (<em>Merge</em>).</li>
+<li><strong>Delete</strong> removes the selected points.</li>
+<li><strong>Split:</strong> two points selected — split the outline between them; one point — open the outline there.</li>
+</ul>
+<h3>Point types</h3>
+<ul>
+<li><strong>Auto</strong> — handles follow the neighbouring points (smooth, automatic).</li>
+<li><strong>Smooth</strong> — editable handles that stay in line.</li>
+<li><strong>Broken</strong> — handles move independently, for a kink.</li>
+<li><strong>Corner</strong> — sharp corner without handles.</li>
+</ul>
+<p>Drag the pink handles to bend the curve; Alt-drag breaks them apart.</p>
+<h3>Point tools</h3>
+<ul>
+<li><strong>Smooth curve / Smooth all</strong> — evens out wobbly points and gives them automatic handles. Click again to smooth more.</li>
+<li><strong>Round corners / Round all</strong> with radius <strong>r</strong> in mm.</li>
+<li><strong>Simplify / Simplify all</strong> with tolerance <strong>±</strong> in mm — removes points the shape does not need (decimate). Useful after freehand drawing or SVG import.</li>
+</ul>
+<h3>Live unwrap</h3>
+<p><strong>Live unwrap</strong> is off by default: edits only redraw the outline, the decal shows <strong>not unwrapped</strong>, and it stays off the sheet until you press <strong>Unwrap</strong> (key <strong>U</strong>) once the shape is done. Turn <strong>Live unwrap</strong> on (key <strong>L</strong>) to unwrap after every change, handy for small tweaks but slower on big frames. The first time you switch to Edit, a note explains this (tick <em>Don&#39;t show again</em> to hide it). Opening the Sheet tab, exporting, combining decals and relief cuts unwrap anything still waiting on their own. With a decal selected, <strong>Unwrap</strong> does only that one; the other changed decals wait until you press Unwrap with nothing selected (exporting unwraps them anyway). Many decals are unwrapped one after another with a progress note, so the browser does not think the page has stopped.</p>
+<hr>
+<h2>6. Moving, turning and sizing</h2>
+<p>In Edit mode the selected decal shows a <strong>gizmo</strong>:</p>
+<ul>
+<li><strong>Centre handle</strong> — drag to move.</li>
+<li><strong>Knob</strong> (or the dashed ring) — drag to turn. Shift: 15° steps.</li>
+<li><strong>Corner squares</strong> — drag to size. Shift: 5% steps.</li>
+</ul>
+<p>You can also drag inside the selected decal to move it, use <strong>Ctrl + scroll</strong> to turn and <strong>Alt + scroll</strong> to size.</p>
+<p>With <strong>two or more points selected</strong>, the gizmo and the scroll shortcuts act on just those points.</p>
+<p><strong>Measurements.</strong> While you drag, a label next to the pointer shows the numbers: for a decal, how far it moved along the surface, the angle, the size in % and its flat size in mm; for a point, how far it moved (with the X / Y / Z parts) and the distance to its neighbouring points; for a handle, its length. While drawing with the Pen, the label shows the length of the next segment and of the whole line.</p>
+<h3>Move along</h3>
+<p><em>Free | X | Y | Z</em> in the point bar. Free moves over the surface; X, Y or Z locks the move to that axis (a dashed guide line shows it). While dragging a decal or points you can press <strong>X</strong>, <strong>Y</strong> or <strong>Z</strong> to lock, and the same key again to free it.</p>
+<h3>Turn around</h3>
+<p><em>View | Surface | X | Y | Z</em> in the point bar.</p>
+<ul>
+<li><strong>View</strong> — turns the decal as you see it, around the line of sight, and lays it back on the surface.</li>
+<li><strong>Surface</strong> — turns it on the surface around the surface normal at its centre. Keeps the true size.</li>
+<li><strong>X / Y / Z</strong> — turns it around that world axis through the middle of the tube under it. Turning around the tube&#39;s own axis slides the decal around the tube.</li>
+</ul>
+<p>Moving and <em>Surface</em> turning keep the decal&#39;s real size on a tube. <em>View</em>, <em>X</em>, <em>Y</em> and <em>Z</em> project the decal back onto the surface, which can change its real size on a curved tube — check the stretch badge.</p>
+<h3>The Decal panel</h3>
+<p>In Edit mode, with a closed decal selected, the <strong>Decal</strong> panel lets you type exact values:</p>
+<ul>
+<li><strong>Move X / Y / Z</strong> — moves the decal by these distances in mm, following the surface.</li>
+<li><strong>Start / end</strong> (frames made from geometry) — the gap from the decal to each end of the tube it sits on (measured along the tube&#39;s centre line). Type a new value to slide the decal along the tube.</li>
+<li><strong>Turn ° / Size %</strong> — turns (around the axis chosen in <em>Turn around</em>) and sizes the decal by the typed amounts.</li>
+<li><strong>Offset → Grow / Shrink</strong> — moves the whole outline outwards or inwards by the distance, along the surface. Curves stay smooth; corners stay sharp.</li>
+<li><strong>Snap to decals</strong> with a <strong>gap</strong> — while you drag a decal, its edge snaps to a neighbouring decal at exactly that gap and slides along it. Push on through to let go.</li>
+<li><strong>Save to library</strong> — keeps the decal as a template you can place again on any frame (see <em>Saving projects</em>).</li>
+</ul>
+<hr>
+<h2>7. Mirror mode</h2>
+<p><strong>Mirror</strong> is on by default. Decals get a mirrored copy on the other side of the frame.</p>
+<ul>
+<li><strong>Plane</strong> chooses the mirror plane (auto, left | right, front | back, top | bottom).</li>
+<li>Points near the pink centre plane snap to it and join their mirror there. <strong>Snap</strong> sets the distance in mm.</li>
+<li><strong>Seam snap</strong> (key <strong>Q</strong>) turns that off: points stay exactly where you put them near the seam; they only stop at the plane instead of crossing it. A point already on the plane comes off when you drag it further than the snap distance (at least 3 mm).</li>
+<li><strong>Join</strong> (in the decal&#39;s row) decides whether the two sides are one piece across the centre line or two separate mirrored pieces that only meet there.</li>
+<li>A shape that goes all the way around a tube is never closed into a ring: it joins along one stretch of the centre line and stays open along the other, so it always unwraps into one flat piece.</li>
+<li>Whenever a piece closes around a tube, FitFlat asks where the seam should go (underneath, on top, the far side or the near side) and marks it on the model as a dashed line. <strong>Seam</strong> in the decal&#39;s row changes it later.</li>
+<li>Where a mirrored decal runs along the centre line, each stretch it runs along is an <strong>edge</strong> with a small numbered tag on the model: a link means <strong>joined</strong> (both sides are one piece there), scissors mean <strong>seam</strong> (the film is cut open there, dashed line). Click a tag to switch it. On a decal that goes round the tube, at least one edge has to stay open (by default the one underneath); all the others can stay joined, and openings between them are cut out like holes. If you join the last open edge, FitFlat asks which edge should stay open instead (hover a row to see the edge light up). Cut every edge open and you get two separate pieces.</li>
+<li>A shape that sits on the tube with openings along the centre line (it doesn&#39;t go round the tube) is free: every edge starts joined and each opening is cut out like a Subtract hole. Make any edge a seam, one, several or none; a seam just opens the film there.</li>
+<li>The Knife cuts seams too: a cut along the centre line splits a joined decal into its two sides, and they stay apart until you press <strong>Join</strong>.</li>
+<li>A decal that starts and ends on the centre plane becomes <strong>one symmetric decal</strong> across the middle — you edit one half, the other follows.</li>
+<li>A shape or pen outline that crosses the centre plane is cut there and becomes a symmetric decal (no overlapping copies).</li>
+<li><strong>Apply</strong> (in the decal list) turns the mirrored part into a real outline you can edit separately.</li>
+</ul>
+<hr>
+<h2>8. Knife</h2>
+<p>Choose <strong>Knife</strong> and click points in the view — on or off the model.</p>
+<ul>
+<li>A line <strong>across a decal</strong> splits it. Draw past the edges.</li>
+<li>Click the <strong>first point again</strong> to close a loop: <em>Apply cut</em> cuts that area out of the decals it overlaps, or leaves a hole if it lies inside one.</li>
+<li><strong>Cut through</strong> (on by default, key <strong>T</strong>) cuts every surface under the line, front and back. Off: only the visible side. It is only available with <strong>Mirror</strong> off: with Mirror on, the knife cuts the side you see and the cut is mirrored to the other side.</li>
+<li>In mirror mode cuts are mirrored to the other side; a cut that starts or ends at the centre line continues across it.</li>
+<li><strong>Apply cut</strong> (Enter) applies it, <strong>Clear</strong> (Esc) removes the line, Backspace removes the last knife point.</li>
+<li>Locked decals are not cut.</li>
+</ul>
+<hr>
+<h2>9. Combining decals</h2>
+<p>Select a decal, then <strong>Shift-click</strong> more decals (on the model or in the list). The extra ones show in blue, and the <strong>Options</strong> panel shows the first name and how many others, with the buttons below.</p>
+<ul>
+<li><strong>Union</strong> joins all of them into one shape.</li>
+<li><strong>Subtract</strong> cuts all the blue shapes out of the first one (<strong>Swap</strong> switches which one is cut).</li>
+<li><strong>Intersect</strong> keeps only the area all of them share.</li>
+</ul>
+<p>After each combination FitFlat asks:</p>
+<ul>
+<li><strong>Keep editable</strong>: the originals stay inside the result. Select the combined piece and its parts appear under it in the list (and as thin lines on the model); change one and the result follows. <strong>Apply</strong> on the row fixes it, <strong>Separate</strong> gives you the originals back. Editing the combined piece&#39;s own points also fixes it.</li>
+<li><strong>Apply</strong>: the result becomes one ordinary outline straight away.</li>
+</ul>
+<p>Tick <strong>Don&#39;t ask again</strong> to keep your choice. New points are added only where the outlines cross. Shapes with holes (like a donut) are kept as a decal with a hole. In mirror mode the drawn halves are combined and the result stays mirrored, so both sides match.</p>
+<hr>
+<h2>10. Importing SVG artwork</h2>
+<p><strong>Import SVG</strong> (or drop an <code>.svg</code>). Each closed shape becomes an editable decal; holes are kept.</p>
+<ol>
+<li>Set the real <strong>width/height</strong> (keep proportions) and <strong>rotation</strong>.</li>
+<li>Choose <strong>Wrap onto the surface</strong> (keeps true sizes, like film laid on the tube — best for decals) or <strong>Project from the view</strong> (looks right from this angle but stretches on curves).</li>
+<li>Optionally <strong>mirror</strong> to the other side.</li>
+<li>Move over the model to see the orange preview, click to place it. Alt + scroll sizes, Ctrl + scroll turns (Shift for bigger steps, snapping to the steps you choose). <strong>Apply</strong> (Enter) adds it; click elsewhere to move it.</li>
+</ol>
+<p>Convert live text to outlines in your design app first.</p>
+<hr>
+<h2>11. The decal list</h2>
+<p>Each row shows the decal&#39;s colour (click the dot to pick one from the palette, any colour, or a hex code; <em>Use for new decals</em> makes new decals take it too; holes keep their decal&#39;s colour), its name (click to rename), its flat size in mm and its <strong>stretch</strong>:</p>
+<ul>
+<li><p>green — lies flat without stretching;</p>
+</li>
+<li><p>amber — slight stretch, usually fine for film;</p>
+</li>
+<li><p>red — the film may wrinkle; add a relief cut or split the decal.</p>
+</li>
+<li><p>a purple <strong>folds</strong> badge — the flat piece is bigger than the frame somewhere: the film has too much material there and may fold or wrinkle.</p>
+</li>
+</ul>
+<p><strong>Stretch</strong> in the view bar colours each decal on the model, and each piece on the sheet, in two scales: green → yellow → red where the film has to <strong>stretch</strong>, green → light blue → dark blue where it has too much material and may <strong>fold</strong>. Folds count from half the stretch limit, because film handles them worse. Folds belong to bulges: a V-notch or <strong>Pull film tight</strong> takes them out.</p>
+<p>Row buttons: <strong>Mirror</strong>, <strong>Apply</strong> (mirror), <strong>Invert</strong> (the film covers the area outside the outline instead of inside, e.g. around a tube end), <strong>Detach</strong> (make a hole a separate piece), <strong>Duplicate</strong>, <strong>🔒 Lock</strong>, <strong>Delete</strong>.</p>
+<p><strong>Duplicate</strong> (or <strong>Ctrl+D</strong>) copies the decal with its holes and mirror setting and puts the copy right next to it on the surface, on the same side of the mirror. The copy is selected, so you can drag it into place with the gizmo straight away. Duplicating again lines up further copies.</p>
+<p><strong>Suggested cuts</strong> appear when a decal has too much film somewhere. FitFlat finds those spots on the unwrapped (flat) decal and plans each cut there, as a straight cut in from the edge at a right angle, like on a pre-cut kit sheet. They show as red dashed lines on the sheet (and on the model while the Knife is on):</p>
+<ul>
+<li><strong>V-notch</strong> (red tag, e.g. <em>V 9°</em>) where the film is too big and would wrinkle, typically on bulges and tube ends. The film gets a cut from the edge that opens into a clean V on the cut sheet and closes up again on the frame, so nothing is left uncovered.</li>
+<li><strong>Saddles get no suggestion.</strong> Where the frame is saddle-shaped, like the fillet where two tubes meet, it needs more film than a flat sheet has: a V would only take film away and a slit would leave a gap. There the edge comes out a little short and is stretched into place (red). If that&#39;s more than your film can take, split the decal there yourself with the Knife.</li>
+</ul>
+<p>Each V-notch tag shows the V&#39;s opening in degrees and how wide it is at the edge in mm, and the V is drawn on the model. Click a suggestion on the sheet to make that cut. <strong>Every cut closes on the frame:</strong> both sides of the V meet again when the film goes on, so nothing is left uncovered. On the sheet it opens as a V, and the width of that V is how much film comes out. FitFlat picks the width for each new cut by trying several and keeping the one that leaves the least stretch and excess around it, measured against the film&#39;s limits. Change it yourself on the sheet: drag the yellow dot at the V&#39;s corner to open or close it (the label shows the V&#39;s base, the film that comes out at the edge, in mm; fully closed is a plain slit). The colours show the result right away: too narrow leaves red (stretch), too wide takes out too much and turns blue (excess). To place a V-notch yourself, take the <strong>Knife</strong> and draw a line that starts just outside the decal and stops inside it, then press Apply cut (Enter), or cut on the sheet (see Sheet). On a mirrored decal the cuts come in mirror-image pairs with the same width: they&#39;re planned on your side and copied to the other. Every cut ends in a small round hole (part of the same cut line) so the film doesn&#39;t tear on, and a suggested cut is only kept if it really lowers the stretch around its spot; the message tells you how much it changed and which suggestions were left out. <strong>Editing cuts:</strong> select the decal in Edit mode and every cut gets handles: drag the <strong>square</strong> to move where it starts on the edge, drag the <strong>round</strong> end to change its length and direction (the cut stays straight on the sheet; its width is picked again), and <strong>×</strong> deletes it. On a mirrored decal the mirror image follows. Every change can be undone (Ctrl+Z); <strong>Remove cuts</strong> in the list takes all of them out.</p>
+<p><strong>Lock</strong> makes a decal unselectable and uneditable on the model, so you can draw over it. The Knife leaves locked decals alone.</p>
+<h3>History</h3>
+<p><strong>History</strong> in the sidebar lists every step with its name and time. Click a step to go back to it, or forward again; Ctrl+Z / Ctrl+Shift+Z still work as usual.</p>
+<hr>
+<h2>12. Sheet and export</h2>
+<ul>
+<li><strong>Width, Height, Gap</strong> of the sheet in mm. The preview shows how the pieces are packed and how many there are.</li>
+<li><strong>Smooth colours:</strong> the stretch and excess colours blend smoothly across the surface, on the model, on the sheet and in the export, instead of showing each triangle.</li>
+<li><strong>Unwraps are kept:</strong> every unwrap is also kept in this browser. Opening a project again, or reloading the page, takes the unwraps from there, so only decals that changed are unwrapped again. The browser keeps the last 300.</li>
+<li><strong>Stretch map in the export:</strong> tick <strong>Stretch map</strong> in the Sheet settings and the SVG gets an extra layer under the cut lines: every piece in its stretch and excess colours, the suggested V-notches as red dashed lines and a legend under the sheet with the film and its limits. Open it in Illustrator, Inkscape or Affinity to plan cuts by hand. Hide or delete that layer before sending the file to the cutter.</li>
+<li><strong>Suggested cuts are shown on the flat sheet</strong> (for the selected decal, or all decals with Stretch on), and as dashed lines on the model while the <strong>Knife</strong> is on, so you can draw along them. Click one on the sheet to make it.</li>
+<li><strong>Suggested V-notches:</strong> where a piece has too much film, red dashed lines on the sheet show suggested V-notches. Click one to cut it: FitFlat makes the cut on the frame, unwraps again and shows the result on the sheet and on the model, where you can adjust it with its handles in Edit mode. Ctrl+Z undoes it.</li>
+<li><strong>Notch tool (V):</strong> the <strong>V</strong> button above the sheet preview turns on the notch tool. It has two modes at the top of its panel. <strong>Add notch</strong> (crosshair cursor, key <strong>A</strong> switches): click a piece near its edge, the outer edge or the edge of a hole in it, to cut a V-notch with a rounded tip there; a yellow preview shows where it goes. After one notch the tool goes back to <strong>Select</strong>, so a stray click doesn&#39;t cut another; Shift-click to keep adding. A click right beside an existing notch picks that notch instead of cutting a second one. In <strong>Select</strong>, only a click on a notch does something to notches; a click on a piece selects its decal (so you can turn it), and dragging elsewhere moves the sheet. Set <strong>Width</strong> (at the edge), <strong>Length</strong> (into the piece) and <strong>Tip r</strong> (radius of the round tip, so the film does not tear) below the preview, or pick a template (Small V, Medium V, Long V, Wide V, Slit). <strong>Save as template</strong> keeps your own numbers in this browser. <strong>Esc</strong>, a click on the empty sheet or <strong>Add notch</strong> lets go of the selected notch; with no notch selected, the panel&#39;s numbers are the ones new notches get. In Select, click a notch to select it, then drag it along the edge or slide it with the arrow keys (1 mm, Shift: 5 mm), change its numbers, or press Delete. <strong>Enlarge</strong> shows the pieces big to work on them. <strong>Count in stretch</strong> (on by default) makes the unwrap treat the notch as a slit along its centre line: the film may open or close there as the frame needs, so the stretch colours and numbers include the notch, and a note shows the stretch before and after. A notch in a hole&#39;s edge is only cut out of the flat piece, so it does not count in the stretch. The V is then cut out around that slit, and its round end reaches the slit&#39;s end, so no hairline cut is left past the tip. If the slits would make the stretch worse, the unwrap keeps the film closed at the notches and says so. On the model each notch is drawn as its V laid onto the surface. While the notch tool is on, the suggested V-notches on the sheet are only a guide: clicking near one places a notch, it doesn&#39;t make that cut. Turn it off for a selected notch (or for new ones, with none selected) to cut the notch out of the finished flat piece only. Either way the notch is cut on the sheet and in the SVG/DXF export; it is anchored on the frame, so it stays in place when the decal is unwrapped again, and a mirrored decal&#39;s other piece gets the same notch. If a notch reaches through the piece, FitFlat warns you: only the bigger part would be kept.</li>
+<li><strong>V width:</strong> each cut opens as a V on the sheet and closes on the frame; with the decal selected its corner has a yellow dot: drag it to make the V wider or narrower, down to a plain slit.</li>
+<li><strong>Zoom:</strong> scroll over the preview to zoom in where the pointer is, drag to move around, double-click (or <strong>Fit</strong>) to see the whole sheet again. <strong>⤢</strong> opens a big view over the screen; Esc closes it.</li>
+<li><strong>Name labels</strong>, <strong>Sheet outline</strong>, <strong>Mirror pieces</strong> (for cutting from the back).</li>
+<li><strong>Clean curves</strong> exports smooth Bézier curves with few nodes. <strong>±</strong> sets how far exported curves may stray from the unwrapped outline (default 0.1 mm); higher gives fewer, smoother nodes.</li>
+<li><strong>Roll</strong> — cut from a roll: the sheet gets as long as the pieces need; Height is ignored.</li>
+<li><strong>Registration marks</strong> — three print-and-cut marks in the corners; pieces keep clear of them.</li>
+<li><strong>Weeding boxes</strong> — a cut box around each piece and the sheet, so the waste film comes off in strips.</li>
+<li><strong>Download SVG</strong> or <strong>DXF</strong>. Cut lines are on a <code>cut</code> layer in millimetres; labels, the sheet outline, registration marks and weeding boxes are on their own layers so you can hide or use them in the cutter software.</li>
+</ul>
+<p>The preview shows the sheet size, the number of pieces, how much of the film is used and the area. With <strong>Stretch</strong> on, the flat pieces are coloured by stretch too.</p>
+<p>If a piece is larger than the sheet, increase the sheet or split the decal.</p>
+<h3>Pieces on the sheet</h3>
+<p>FitFlat lays the pieces out by itself: each is turned so the box around it is as small as possible (long side across), then they are packed in rows. Several orders and lying/standing turns are tried, and the layout that needs the least film wins. To turn a piece yourself, select its decal (click it on the sheet or in the list): under the preview, <strong>↔</strong> lays it flat (long side across) and <strong>↕</strong> stands it up, and it stays that way when the sheet is packed; <strong>⟲ 90°</strong> / <strong>⟳ 90°</strong> turn it, the <strong>°</strong> box takes any angle (arrow keys: 1°, Shift: 15°), and <strong>Auto</strong> gives the turn back to FitFlat (which may then stand it up if that packs better). A mirrored decal&#39;s other piece turns the opposite way, so both stay mirror images. The turn is saved with the project and can be undone.</p>
+<h3>Film</h3>
+<p>Pick your film in <strong>Film</strong> (PPF gloss or matte, cast or calendered vinyl, or Custom) and set its <strong>Max stretch</strong>. The stretch colours, the badges in the list and the relief-cut suggestions all use this limit. The presets are starting points; check your film&#39;s data sheet.</p>
+<p>The <strong>outline is never longer than on the frame.</strong> Film that is too long at the edge would wrinkle, so where the frame bulges the edge keeps its true length and the extra film shows up as excess (blue), the place for a V-notch: its base is the film that comes out. Where the frame is saddle-shaped, the edge may come out a little shorter than the frame, within the film&#39;s stretch limit, and the installer stretches it to the line (red at the edge instead of false blue inside). With <strong>Pull film tight</strong> off, the outline keeps exactly its true length everywhere.</p>
+<p><strong>Pull film tight</strong> (on by default) unwraps the way an installer applies film: where the frame curves, the cut piece may come out a little smaller than the surface (up to 60% of Max stretch), never bigger. The curve then goes into tension, which the film handles, instead of extra film that wrinkles. Straight tubes stay true to size. Turn it off for exact sizes everywhere.</p>
+<h3>Sizes (grading)</h3>
+<p>For frames built from a geometry preset or chart with several sizes, <strong>Sizes</strong> lists them. Draw the decals once on one size; they are moved onto the other sizes along each tube — <strong>keeping the gap to the nearer tube end</strong> (decals stay put at the joints) or <strong>scaling with the tube length</strong>. <strong>Show size</strong> loads another size with the decals moved onto it. <strong>Download all sizes</strong> unwraps the decals on every ticked size and saves one SVG with a labelled block per size, or <strong>one file per size</strong>.</p>
+<hr>
+<h2>13. Saving projects</h2>
+<p>Your work is kept <strong>in this browser</strong> (on this computer). The project name in the top bar shows a dot while there are unsaved changes; click it to open <strong>Projects</strong>.</p>
+<ul>
+<li><strong>Save</strong> (Ctrl+S) saves the project under Projects; the first time it asks for a name. <strong>Save current as new</strong> in Projects keeps a separate copy.</li>
+<li><strong>Projects</strong> lists your saved projects with a picture, the frame and the number of decals. Search and sort them; <strong>Open</strong>, <strong>Rename</strong>, <strong>Duplicate</strong>, <strong>Download</strong> (a <code>.json</code> file) or <strong>Delete</strong>.</li>
+<li><strong>Autosave</strong>: a copy is saved as <em>Last session</em> about two seconds after every change, when you switch away from the tab or close it, and every half minute. After a reload or a crash FitFlat offers it straight away: <strong>Restore</strong> brings it back (it also stays in Projects). Reloading or closing the tab with unsaved changes makes the browser ask first (<em>Leave site?</em>), and right-clicking in FitFlat no longer opens the browser menu with its <em>Reload</em>.</li>
+<li><strong>Starting points</strong> are a frame with the decals you always use on it (for example one bike model). <strong>Save current as starting point</strong>, then <strong>New from it</strong> opens a copy as a new project; the starting point itself never changes.</li>
+<li><strong>Decal templates</strong> are single decals saved with <em>Save to library</em> in the Decal panel. <strong>Place</strong> one on any frame like SVG artwork: move over the model, click, adjust, Apply. <strong>Download</strong> saves one template as an SVG file in mm, <strong>Download all</strong> saves them all in one file, and <strong>Add from files…</strong> loads SVG files (each with closed outlines, in mm) or such a file.</li>
+<li><strong>Templates folder…</strong> (in the Decal templates tab) loads and keeps templates in a folder of their own, for example a shared folder on the company network, separate from where your projects are. Every template there is one SVG file, and any SVG you copy into that folder shows up as a template. <strong>Stop using this folder</strong> goes back to keeping templates with your projects.</li>
+<li><strong>Open</strong> in the top bar still opens files: models (.glb, .obj, .stl), projects (.json) and SVG artwork.</li>
+</ul>
+<p>Browser storage belongs to this browser on this computer. To move work to another computer, or as a backup, use <strong>Download</strong> and open the file there.</p>
+<h3>Keeping projects in a folder</h3>
+<p>On first use FitFlat asks where to keep your projects: <strong>Choose a folder…</strong> or <strong>Keep in this browser</strong>. Change it any time in <strong>Settings → Projects</strong>, or in <strong>Projects</strong> with <strong>Use a folder…</strong> / <strong>Change folder…</strong>.</p>
+<p>By default everything stays in the browser. In <strong>Projects</strong>, <strong>Use a folder…</strong> keeps projects, starting points and decal templates as files in a folder you choose instead: on your disk, on a USB stick or on a company network drive.</p>
+<ul>
+<li>Each project is one <code>.fitflat.json</code> file named after the project; it also opens with <strong>Open</strong>. Starting points go into a <em>Starting points</em> subfolder, the last session into <em>Autosave</em>, decal templates into <em>FitFlat templates.json</em>.</li>
+<li>Rename, duplicate and delete in Projects change the files in the folder.</li>
+<li><strong>Copy browser projects here</strong> copies what you saved in the browser into the folder. <strong>Use this browser</strong> switches back; the folder stays as it is.</li>
+<li>The browser asks once for permission to use the folder. After a restart it may ask again: open Projects and click <strong>Reconnect</strong>.</li>
+<li>Folders work in Chrome and Edge. Firefox and Safari keep projects in the browser; use Download and Open there.</li>
+</ul>
+<hr>
+<h2>14. Panels and language</h2>
+<ul>
+<li>Every panel has a <strong>grip</strong> (⋮⋮) and a <strong>pin</strong>. Drag a panel anywhere; drop it near an edge or a corner to pin it there. The pin button frees a pinned panel or pins a floating one to the nearest edge.</li>
+<li>Panels never overlap: a panel that is in the way moves aside. Drop a panel next to another one and it snaps to it, so you can stack panels.</li>
+<li>Every panel has a <strong>turn</strong> button to switch between a row and a column, and a <strong>collapse</strong> button (⌄) that folds it down to its name; click it again to open the panel.</li>
+<li>Pinned to the left or right edge, a panel stands as a column; pinned to the top or bottom, it lies along a row (unless you turned it yourself).</li>
+<li><strong>Layout</strong> in the top bar switches between panel arrangements: <em>Drawing</em>, <em>Editing</em> and <em>Clean</em>. Arrange the panels as you like and choose <em>Keep current…</em> to store that arrangement in the layout shown.</li>
+<li><strong>Reset panels</strong> (in the View panel) puts everything back. Your layout is remembered.</li>
+<li><strong>EN | DE</strong> switches the language. German browsers start in German.</li>
+</ul>
+<hr>
+<h2>15. Keyboard shortcuts</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>D / V / K</td>
+<td>Draw / Edit / Knife</td>
+</tr>
+<tr>
+<td>Ctrl+Z / Ctrl+Shift+Z (Ctrl+Y)</td>
+<td>Undo / redo</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>Close shape · apply knife cut · apply placement</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Stop drawing · clear knife · cancel</td>
+</tr>
+<tr>
+<td>Backspace / Delete</td>
+<td>Delete selected points · with no points selected, the selected decal · remove last knife or outline point</td>
+</tr>
+<tr>
+<td>Ctrl+A</td>
+<td>Select all points of the decal</td>
+</tr>
+<tr>
+<td>Ctrl+D</td>
+<td>Duplicate the selected decal</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Merge selected points</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Zoom to selection</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Live unwrap on / off</td>
+</tr>
+<tr>
+<td>U or Shift+Space</td>
+<td>Unwrap changed decals (when Live unwrap is off)</td>
+</tr>
+<tr>
+<td>Arrow keys (Shift)</td>
+<td>Nudge selected points</td>
+</tr>
+<tr>
+<td>X / Y / Z (while dragging)</td>
+<td>Lock the move to an axis</td>
+</tr>
+<tr>
+<td>Ctrl + scroll / Alt + scroll</td>
+<td>Turn / size the decal or selection (Shift: bigger steps)</td>
+</tr>
+<tr>
+<td>Alt + scroll / drag (nothing selected in Edit)</td>
+<td>Precision: zoom, turn and slide the view at a fifth of the speed</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Knife: cut through on/off</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>Mirror: seam snap on/off</td>
+</tr>
+<tr>
+<td>1 / 3 / 7</td>
+<td>Right / front / top view (Ctrl: left / back / bottom)</td>
+</tr>
+<tr>
+<td>4 / 6, 8 / 2</td>
+<td>Turn / tilt the view by 45°</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Perspective / ortho</td>
+</tr>
+<tr>
+<td>0 (Home)</td>
+<td>Fit the frame</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Grid on/off</td>
+</tr>
+<tr>
+<td>Alt+Z</td>
+<td>Frame see-through on/off</td>
+</tr>
+<tr>
+<td>R, [ , ]</td>
+<td>SVG placement: rotate, smaller, larger</td>
+</tr>
+<tr>
+<td>Space + drag</td>
+<td>Turn the view (also over the model)</td>
+</tr>
+</tbody></table>
+<p>On a Mac use ⌘ instead of Ctrl.</p>
+<hr>
+<h2>16. Tips and troubleshooting</h2>
+<ul>
+<li><strong>&quot;The outline jumps onto a separate part of the model&quot;</strong> — keep each decal on one connected surface (one tube).</li>
+<li><strong>&quot;This shape wraps all the way around a tube&quot;</strong> — leave a small gap so the film can lie flat.</li>
+<li><strong>High stretch (red)</strong> — turn on <em>Stretch</em> to see where relief cuts belong, press <em>Relief cuts</em> in the list, make the decal narrower around the tube, or split it with the Knife.</li>
+<li><strong>Model looks tiny or huge, or zooming feels wrong</strong> — the unit is wrong. Choose the right one in <em>Model units</em> (top bar) or open the model again.</li>
+<li><strong>Too many points</strong> — use <em>Simplify</em>. For the export, raise the <strong>±</strong> tolerance under <em>Clean curves</em>.</li>
+<li><strong>Can&#39;t click a decal because another one is on top</strong> — lock the one in the way.</li>
+<li><strong>Draw on the far side</strong> — make the frame see-through (Alt+Z), or turn the view.</li>
+<li>The tool runs fully in your browser; nothing is uploaded.</li>
+</ul>
+<hr>
+<p>© 2026 Max Soldatkin. Free for personal and other noncommercial use under the <a href="LICENSE.md">PolyForm Noncommercial License 1.0.0</a>. Any commercial use needs written permission.</p>
+</main></body></html>

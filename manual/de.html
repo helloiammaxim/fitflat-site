@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FitFlat Handbuch</title><link rel="icon" href="../icon.png">
+<style>:root{color-scheme:light dark;--ink:#1D2129;--mute:#6B7280;--line:#E3E6EB;--bg:#fff;--fill:#F3F4F6;--accent:#0A6CFF}@media (prefers-color-scheme:dark){:root{--ink:#E8EAEE;--mute:#9AA1AC;--line:#2F343D;--bg:#16181C;--fill:#1F2228;--accent:#3D8BFF}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}main{max-width:820px;margin:0 auto;padding:32px 24px 80px}
+h1{font-size:30px;letter-spacing:-.02em}h2{margin-top:2.2em;padding-top:.6em;border-top:1px solid var(--line)}h3{margin-top:1.6em}a{color:var(--accent)}code{background:var(--fill);padding:1px 5px;border-radius:5px;font-size:.92em}
+pre{background:var(--fill);padding:12px 14px;border-radius:10px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.top{display:flex;gap:14px;align-items:center;font-size:14px}.top img{width:28px;height:28px;border-radius:7px}.top span{flex:1}</style></head>
+<body><main><div class="top"><img src="../icon.png" alt=""><span>FitFlat</span><a href="./">English</a><a href="de.html">Deutsch</a><a href="../">FitFlat öffnen</a></div><h1>FitFlat — Anleitung</h1>
+<p><strong><a href="MANUAL.md">English version</a></strong></p>
+<p>FitFlat ist ein Browser-Werkzeug für Rahmenschutzfolie am Fahrrad. Du zeichnest die Decals direkt auf einen 3D-Rahmen, meist einen 3D-Scan des echten Rahmens; das Werkzeug wickelt jedes davon verzerrungsfrei ab, ordnet die Teile auf einem Bogen an und exportiert eine SVG für deinen Plotter oder Schneideplotter.</p>
+<p>Öffne <code>index.html</code> in einem aktuellen Browser (Chrome, Edge, Safari, Firefox). Keine Installation nötig. Deine Arbeit bleibt auf deinem Rechner.</p>
+<hr>
+<p>Der <strong>?</strong>-Knopf oben startet eine kurze Tour, die auf die wichtigsten Bedienelemente zeigt: 3D-Ansicht, Zeichnen, Bearbeiten und die drei Reiter Decals, Ansicht und Bogen. Beim ersten Besuch erscheint sie von selbst.</p>
+<h2>Inhalt</h2>
+<ul>
+<li><a href="#schnellstart-mit-einem-scan">Schnellstart mit einem Scan</a></li>
+</ul>
+<ol>
+<li><a href="#1-die-oberfl%C3%A4che">Die Oberfläche</a></li>
+<li><a href="#2-einen-rahmen-laden">Einen Rahmen laden</a></li>
+<li><a href="#3-in-der-3d-ansicht-bewegen">In der 3D-Ansicht bewegen</a></li>
+<li><a href="#4-decals-zeichnen">Decals zeichnen</a></li>
+<li><a href="#5-punkte-bearbeiten">Punkte bearbeiten</a></li>
+<li><a href="#6-verschieben-drehen-skalieren">Verschieben, Drehen, Skalieren</a></li>
+<li><a href="#7-spiegelmodus">Spiegelmodus</a></li>
+<li><a href="#8-messer">Messer</a></li>
+<li><a href="#9-decals-kombinieren">Decals kombinieren</a></li>
+<li><a href="#10-svg-grafik-importieren">SVG-Grafik importieren</a></li>
+<li><a href="#11-die-decal-liste">Die Decal-Liste</a></li>
+<li><a href="#12-bogen-und-export">Bogen und Export</a></li>
+<li><a href="#13-projekte-speichern">Projekte speichern</a></li>
+<li><a href="#14-panels-und-sprache">Panels und Sprache</a></li>
+<li><a href="#15-tastenk%C3%BCrzel">Tastenkürzel</a></li>
+<li><a href="#16-tipps-und-probleml%C3%B6sung">Tipps und Problemlösung</a></li>
+</ol>
+<hr>
+<h2>Schnellstart mit einem Scan</h2>
+<ol>
+<li><strong>Exportiere</strong> den Scan aus deiner Scanner-Software als <strong>STL</strong> in Millimetern (Einstellungen für EXStar Hub und andere: <a href="#das-modell-vorbereiten-export-einstellungen">Das Modell vorbereiten</a>).</li>
+<li><strong>Öffne</strong> ihn in FitFlat, wähl <strong>Millimeter</strong>, drück <strong>Automatisch ausrichten</strong> und hak <strong>Symmetrisch machen</strong> an, wenn beide Seiten gleich sein sollen. Dann <strong>Modell öffnen</strong>.</li>
+<li><strong>Zeichne</strong> die Decals auf den Rahmen (Taste <strong>D</strong>). Mit <strong>Spiegeln</strong> folgt die andere Seite.</li>
+<li>Prüf die <strong>Dehnungsfarben</strong>. Wo ein Teil rot ist, setz die vorgeschlagenen V-Kerben im Tab Bogen.</li>
+<li>Wähl im Tab <strong>Bogen</strong> Folie und Bogengröße, dann <strong>SVG herunterladen</strong> (oder <strong>DXF</strong>) für deinen Plotter.</li>
+</ol>
+<p>Noch kein Scan? <strong>Rahmen aus Geometrie</strong> baut einen Rahmen aus der Geometrietabelle eines Herstellers (<a href="#rahmen-aus-geometrie-bauen">Abschnitt 2</a>).</p>
+<hr>
+<h2>1. Die Oberfläche</h2>
+<ul>
+<li><strong>Obere Leiste</strong> — der <strong>Projektname</strong>: anklicken für das Projektmenü (<em>Neues Projekt</em>, <em>Gespeichertes Projekt öffnen…</em>, <em>Speichern</em>, <em>Als neues Projekt speichern</em>, <em>Umbenennen…</em>, <em>Projektdatei öffnen (.json)…</em>, <em>Projektdatei herunterladen</em>, <em>Projekte und Vorlagen verwalten…</em>); darunter Modell und Größe. Rechts: <strong>Importieren</strong> (3D-Modell oder Scan, SVG-Grafik als Decals oder Referenzfoto), <strong>Rahmen</strong> (Rahmen aus Geometrie bauen), <strong>Öffnen</strong> (deine gespeicherten Projekte, Strg+O), <strong>Speichern</strong> (sein Pfeil: <em>Als neues Projekt speichern</em>, <em>Umbenennen…</em>, <em>Projektdatei herunterladen</em>), <strong>Einstellungen</strong> (Sprache, Darstellung — wie das System, hell oder dunkel —, Panel-Anordnung, Tipps an oder aus, Modelleinheit) und <strong>?</strong> (noch einmal den <em>Rundgang</em>, oder das <em>Handbuch</em>).</li>
+<li><strong>Werkzeuge</strong> (links) — <em>Zeichnen</em>, <em>Bearbeiten</em>, <em>Messer</em>.</li>
+<li><strong>Werkzeugoptionen</strong> (oben) — Rückgängig/Wiederholen und die Optionen des aktuellen Werkzeugs, dazu <em>Spiegeln</em>.</li>
+<li><strong>Tipps</strong> (unten links) — zeigen, was der nächste Klick bewirkt. In den <strong>Einstellungen</strong> aus- oder einschalten.</li>
+<li><strong>Seitenleiste</strong> (rechts) mit drei Reitern, damit die 3D-Ansicht frei bleibt:<ul>
+<li><strong>Decals</strong> — die Decal-Liste; beim Bearbeiten auch <strong>Ausgewähltes Decal</strong> (Verschieben per Zahl, Abstand zu den Rohrenden, Drehen, Größe, Versatz, Einrasten, In Bibliothek speichern) und <strong>Punkte</strong> (Punkttypen und Punktwerkzeuge, <em>Verschieben entlang</em>, <em>Drehen um</em>); dazu <strong>Verlauf</strong>.</li>
+<li><strong>Ansicht</strong> — <em>Ansicht von</em>, <em>Drehen</em>, <em>Ortho</em>, <em>Einpassen</em>, <em>Dehnung</em>, Rahmendeckkraft, <em>Raster</em>, <em>Referenzbild</em> und <em>Gespeicherte Ansichten</em>.</li>
+<li><strong>Bogen</strong> — Vorschau des Schneidebogens, <em>Größen</em>, <em>Folie</em>, Bogeneinstellungen und <em>SVG / DXF herunterladen</em>.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2>2. Einen Rahmen laden</h2>
+<h3>Eigenes Modell öffnen</h3>
+<p><strong>Öffnen</strong> einer <code>.glb</code>-, <code>.gltf</code>-, <code>.obj</code>- oder <code>.stl</code>-Datei, oder die Datei auf die 3D-Ansicht ziehen. Das Fenster <strong>Modellgröße prüfen</strong> zeigt eine 3D-Vorschau des Modells, wie es geöffnet wird (Vorderseite des Rads nach rechts, aufrecht; ziehen zum Umsehen), und seine Größe in Millimetern, Zentimetern, Metern und Zoll, die erkannte Einheit ist markiert — wähle die, die die echte Größe ergibt. Liegt es falsch, dreh es mit <strong>X</strong>, <strong>Y</strong>, <strong>Z</strong> (je 90°, rot, grün, blau wie in Blender) oder drück <strong>Aufrichten</strong> (längste Seite entlang des Rads, dünnste quer); <strong>Zurücksetzen</strong> stellt die Ausrichtung der Datei wieder her. Die Größen ändern sich beim Drehen mit, und das Modell öffnet sich so, wie die Vorschau es zeigt. Alles (Decals, Dehnung, Schneidebogen) wird daraus gemessen, und eine falsche Einheit lässt auch das Zoomen falsch wirken. Später änderst du sie über <em>Modelleinheit</em> in der oberen Leiste. STL-Dateien werden mit Z nach oben gelesen, wie Blender und CAD-Programme sie exportieren.</p>
+<p><strong>Scans: Automatisch ausrichten.</strong> Ein Scan (EXStar Hub, Artec, Polycam …) liegt selten gerade, und seine Box ist nicht auf den Rahmen zentriert, deshalb landen gespiegelte Decals etwas daneben. Drück <strong>Automatisch ausrichten</strong>: FitFlat findet die echte Mittelebene des Rahmens, indem es beide Seiten vergleicht (kleine einseitige Teile wie Schaltauge, Bremsaufnahme oder Kabeleingänge werden ignoriert), stellt den Rahmen gerade, die Front nach rechts und das Tretlager nach unten, und richtet ihn an den Kettenstreben waagerecht aus. Das Spiegeln nutzt dann diese Ebene, nicht die Mitte der Box. Prüf die Vorschau: Zeigen Front oder Unterseite falsch herum, dreh mit <strong>Z</strong> (zweimal) oder <strong>X</strong> (zweimal). Die Dreiecke des Scans müssen links und rechts nicht zusammenpassen; gespiegelte Decals werden auf die Fläche der anderen Seite gelegt.</p>
+<p><strong>Symmetrisch machen</strong> (erscheint nach dem Ausrichten): behält eine Hälfte des Scans, die Nicht-Antriebsseite oder die Antriebsseite, und spiegelt sie auf die andere Seite, sodass beide Seiten genau gleich sind. Gespiegelte Decals und ihre Schnittteile passen dann exakt, und Scan-Rauschen kann die beiden Teile nicht unterscheiden lassen. Teile, die es nur auf einer Seite gibt, werden von der behaltenen Hälfte kopiert oder verschwinden, also behalte die Seite, die dem, was die Folie abdecken soll, am nächsten kommt.</p>
+<p>Das echte Rahmenmodell ergibt die genauesten Produktionsschnitte.</p>
+<h3>Das Modell vorbereiten (Export-Einstellungen)</h3>
+<p><strong>Lage:</strong> Der Rahmen steht wie beim Fahren, vorne (Steuerrohr und Gabel) Richtung <strong>+X</strong>, Antriebsseite (Kettenblatt) Richtung <strong>−Y</strong>, Mittelebene des Rahmens bei Y = 0. In Blender und Plasticity ist das das Rad von der Seite in der <em>Front</em>-Ansicht. Andere Richtungen gehen auch; nur die erste Ansicht ändert sich.</p>
+<p><strong>Hochachse:</strong> FitFlat liest <code>.glb</code>/<code>.gltf</code> und <code>.obj</code> mit <strong>Y nach oben</strong> (der übliche Standard) und <code>.stl</code> mit <strong>Z nach oben</strong>. Wenn in der Größenangabe oben Höhe und Breite vertauscht sind, liegt das Modell auf der Seite: mit der richtigen Hochachse neu exportieren.</p>
+<p><strong>Nur der Rahmen:</strong> Rahmen (und Gabel) als ein Objekt exportieren, ohne Laufräder, Anbauteile oder Boden. Einseitige Teile möglichst weglassen (Schaltauge, Bremsaufnahme): Sie verschieben die Mitte, um die <strong>Ebene: auto</strong> spiegelt.</p>
+<p><strong>Plasticity</strong> — <em>File › Export</em>, <em>Wavefront OBJ (.obj)</em>:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Einstellung für FitFlat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Topology</td>
+<td><strong>Tris</strong></td>
+</tr>
+<tr>
+<td>Face Angle Tolerance</td>
+<td><strong>0.15</strong> (High Poly)</td>
+</tr>
+<tr>
+<td>Edge Angle Tolerance</td>
+<td><strong>0.15</strong></td>
+</tr>
+<tr>
+<td>Face Plane Tolerance</td>
+<td><strong>0.005</strong> (cm, = 0,05 mm)</td>
+</tr>
+<tr>
+<td>Max Width</td>
+<td>etwa <strong>0.4</strong> cm (4 mm, die Größe, mit der FitFlat arbeitet)</td>
+</tr>
+<tr>
+<td>Simplify Radial Surfaces</td>
+<td>an (gleichmäßige Ringe um die Rohre)</td>
+</tr>
+<tr>
+<td>Remove Small Features</td>
+<td>aus</td>
+</tr>
+<tr>
+<td>Up Axis</td>
+<td><strong>Y</strong></td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>1, dann die Einheit in FitFlats Fenster <em>Modellgröße prüfen</em> wählen</td>
+</tr>
+</tbody></table>
+<p><strong>EXStar Hub (Einstar-Scanner)</strong> — Scans liegen so, wie der Scan endete; erst den Rahmen ausrichten, dann als STL exportieren:</p>
+<ol>
+<li><strong>Aufräumen:</strong> Ständer, Drehteller, Boden und lose Teile entfernen; kleine Löcher in den Rohren schließen (ein Loch, wo ein Decal hinkommt, macht dieses Decal kaputt).</li>
+<li><strong>Vereinfachen</strong> (<em>Mesh Editing › Simplification</em>, 0–99 % weniger Dreiecke): Ziel etwa 300.000–500.000 Dreiecke. Ein Scan mit ein paar Millionen Dreiecken braucht einen hohen Wert (um 85–90); prüfen, dass die Rohrkanten rund bleiben.</li>
+<li><strong>Ausrichten</strong> (<em>Align</em>: <em>Rotation</em>/<em>Offset</em> eingeben und <em>Move to</em>, oder <em>3-2-1-Ausrichtung</em> mit Ebene, Linie und Punkt): Rahmen steht wie beim Fahren, <strong>Z nach oben</strong>, vorne Richtung <strong>+X</strong>, Antriebsseite Richtung <strong>−Y</strong>, Mittelebene bei Y = 0. Das globale Koordinatensystem einschalten, um die Achsen zu sehen (rot X, grün Y, blau Z). Du kannst diesen Schritt auch überspringen und beim Öffnen in FitFlat <strong>Automatisch ausrichten</strong> drücken; das findet die Mittelebene genauer als Ausrichten nach Augenmaß.</li>
+<li><strong>Exportieren</strong> als <strong>STL</strong> (FitFlat liest STL mit Z nach oben) und in FitFlats <em>Modellgröße prüfen</em> <strong>Millimeter</strong> wählen. OBJ geht auch, aber FitFlat liest OBJ mit Y nach oben, dann käme der Rahmen liegend an.</li>
+</ol>
+<p><strong>Blender</strong> — <em>Datei › Exportieren › glTF 2.0</em>, Format <em>glTF Binary (.glb)</em>: <em>Include › Selected Objects</em>, <em>Transform › +Y Up</em> an (Standard), <em>Mesh › Apply Modifiers</em> an. Oder <em>Wavefront (.obj)</em> mit <em>Up: Y</em>, <em>Forward: −Z</em> (Standard). Vorher Drehung und Maßstab anwenden (Strg+A).</p>
+<p><strong>CAD (SolidWorks, Fusion, Onshape, Rhino)</strong> — STL oder OBJ mit feiner Flächenabweichung exportieren (Sehnentoleranz etwa <strong>0,05 mm</strong>, Winkel etwa <strong>10°</strong>) und, falls angeboten, maximaler Kantenlänge um 4 mm.</p>
+<p><strong>Wie viele Dreiecke:</strong> 50.000–300.000, gleichmäßig verteilt, sind ideal. Runde Rohre brauchen mindestens <strong>32 Seiten</strong> rundherum (64 sind besser); lange, dünne Dreiecke aus CAD schaden der Genauigkeit mehr als eine kleine Anzahl. FitFlat teilt große Dreiecke selbst auf etwa 4 mm (bis 400.000). Bis etwa 500.000 Dreiecke läuft es flüssig; über etwa 2 Millionen kann dem Browser der Speicher ausgehen. 3D-Scans vorher auf etwa 300.000–500.000 ausdünnen (Blender: <em>Decimate</em> oder <em>Remesh</em>).</p>
+<h3>Rahmen aus Geometrie bauen</h3>
+<p><strong>Rahmen aus Geometrie</strong> baut einen Rahmen aus Zahlen:</p>
+<ul>
+<li>Wähle eine <strong>Vorlage</strong> (Rennrad, Endurance, Gravel, MTB, Carbon und Aero) und eine <strong>Größe</strong>, oder gib eigene Werte ein: Stack, Reach, Lenk- und Sitzwinkel, Steuerrohr, Sitzrohr, Oberrohrneigung, Kettenstrebe, Tretlagerabsenkung, Front-Center oder Gabellänge und Vorlauf.</li>
+<li><strong>Rohrform und Durchmesser</strong> — rund, Carbon-oval oder Aero, der Querschnitt von Kreis bis Quadrat und jeder Rohrdurchmesser.</li>
+<li><strong>Geometrietabelle einfügen</strong> — kopiere die Geometrietabelle von der Website des Herstellers und füge sie ein; Größen und Maße werden erkannt und als eigene Vorlage gespeichert.</li>
+<li>Die Zeile <em>Ergebnis</em> zeigt Radstand, Front-Center, effektives Oberrohr und Nachlauf zur Kontrolle.</li>
+<li><strong>Meine Decals auf den neuen Rahmen übertragen</strong> behält deine Arbeit, wenn du die Größe wechselst.</li>
+<li>Der Rahmen wird als <strong>eine geschlossene Oberfläche</strong> gebaut: Die Rohre gehen mit gerundeten Übergängen ineinander über, wie bei einem geschweißten oder geformten Rahmen, statt als einzelne Rohre ineinander zu stecken. Das Steuerrohr steht immer über dem Oberrohr heraus. Die Gabel ist ein Stück: eine Gabelkrone, die die Form des Steuerrohrs unter einem kleinen Steuersatzspalt fortsetzt, aus der die Gabelbeine herauslaufen und zur Achse hin dünner werden. Auf jeder Seite bilden Kettenstrebe und Sitzstrebe ein glattes V, das direkt hinter der Hinterachse umkehrt. <strong>Verbindungsradius (mm)</strong> bestimmt, wie rund diese Übergänge sind (Standard 8; 0 ergibt den engsten, den die Oberfläche erlaubt). <strong>Fläche</strong> bestimmt die Dreiecksgröße: <em>Fein (1,5 mm)</em>, <em>Normal (2,5 mm)</em> oder <em>Grob (3,5 mm)</em>; feiner folgt den Übergängen genauer, braucht aber länger zum Bauen. Rohrenden bekommen eine kleine gerundete Kante. <em>Einzelne Rohre</em> baut wie bisher, ein Rohr pro Teil, und ist am schnellsten.</li>
+</ul>
+<p>Nutze einen erzeugten Rahmen für Layout und Größen; für Produktionsschnitte das echte Rahmenmodell.</p>
+<p><strong>Neu</strong> beginnt wieder mit dem Startrahmen.</p>
+<hr>
+<h2>3. In der 3D-Ansicht bewegen</h2>
+<ul>
+<li><strong>Drehen:</strong> Hintergrund ziehen, oder Alt bzw. Leertaste halten und ziehen (auch über dem Modell).</li>
+<li><strong>Verschieben:</strong> mit rechts ziehen.</li>
+<li><strong>Zoomen:</strong> scrollen — es zoomt um den Punkt unter dem Mauszeiger — oder mit der mittleren Taste ziehen. Auch ein Trackpad-Pinch zoomt.</li>
+<li><strong>Präzision:</strong> Halte beim Scrollen, Drehen oder Verschieben der Ansicht <strong>Alt</strong> gedrückt, dann bewegt sie sich mit einem Fünftel der Geschwindigkeit. (In Bearbeiten mit ausgewähltem Decal skaliert Alt + Scrollen stattdessen das Decal.)</li>
+<li><strong>Ansicht-Panel:</strong> <em>Ansicht von</em> Vorne, Hinten, Links, Rechts, Oben, Unten; <em>Drehen</em> in 45°-Schritten; und <strong>Gespeicherte Ansichten</strong> (dreh das Modell in einen passenden Winkel und klicke <em>Ansicht speichern</em>).</li>
+<li><strong>Ortho</strong> schaltet auf orthografische Ansicht (ohne Perspektive) — ideal mit den Achsenansichten für genaue Layouts.</li>
+<li><strong>Raster</strong> zeigt ein Raster und kann Punkte daran fangen (2,5D: das Raster bestimmt die Position in der Ebene, die Rahmenoberfläche die Tiefe). Abstand, Ebene und <em>Fangen</em> stellst du im Raster-Teil des Ansicht-Panels ein.</li>
+<li><strong>Rahmendeckkraft</strong> macht den Rahmen durchsichtig, damit du Decals auf der Rückseite siehst (Alt+Z schaltet um).</li>
+<li><strong>Einpassen</strong> zeigt den ganzen Rahmen.</li>
+</ul>
+<p>Z ist die senkrechte Achse. X verläuft von vorne nach hinten entlang des Rads, Y seitlich.</p>
+<h3>Referenzbild</h3>
+<p>Im Ansicht-Panel legt <strong>Referenzbild → Laden…</strong> ein Foto des echten Rahmens über die Ansicht, mit <strong>Anpassen</strong> eingeschaltet: Zieh das Foto, um es zu verschieben, scroll darüber, um die Größe zu ändern (mit <strong>Alt</strong> in feinen Schritten), dreh es am runden Griff darüber oder gib im <strong>°</strong>-Feld einen genauen Winkel ein (Pfeiltasten im Feld: 0,5°, Umschalt: 5°), und schieb es mit den Pfeiltasten fein. <strong>Alles</strong> holt das ganze Foto wieder in die Ansicht, wenn es größer als der Bildschirm ist. Schalt <strong>Anpassen</strong> aus, um das Modell hinter dem Foto wieder zu drehen und zu zoomen, und stell die Deckkraft mit dem Regler ein. Dann fixierst du es:</p>
+<ul>
+<li><strong>Aufs Modell kleben</strong> projiziert das Foto aus dieser Ansicht auf den Rahmen, sodass es beim Drehen auf den Rohren bleibt. Gut zum Nachzeichnen von Lackkanten, Logos und Zugdurchführungen.</li>
+<li><strong>Als Ebene fixieren</strong> stellt das Foto als flache Tafel durch die Mitte des Modells in die Szene, zur Ansicht gedreht, in der es ausgerichtet war. Gut für ein Seitenfoto, mit dem du aus anderen Winkeln vergleichen willst.</li>
+</ul>
+<p><strong>Lösen</strong> geht zurück in die Ansicht, in der das Foto ausgerichtet war, und schaltet Anpassen wieder ein; <strong>Entfernen</strong> löscht es.</p>
+<hr>
+<h2>4. Decals zeichnen</h2>
+<p>Wähle <strong>Zeichnen</strong>. Die Formen sind <strong>Stift</strong>, <strong>Rechteck</strong>, <strong>Kreis</strong>, <strong>Polygon</strong> und <strong>Pille</strong>.</p>
+<h3>Stift</h3>
+<ul>
+<li><strong>Klicke</strong> auf das Modell, um Punkte zu setzen. Standardmäßig werden Punkte mit geraden Linien verbunden (<em>Gerade</em>); wähle <em>Kurvig</em> für weiche Kurven. Später kannst du einen Punkt doppelklicken, um zwischen Kurve und Ecke zu wechseln.</li>
+<li><strong>Drücken und ziehen</strong>, um eine Kontur frei zu skizzieren.</li>
+<li><strong>Form schließen</strong>: auf den gelben ersten Punkt klicken, Enter drücken oder <em>Form schließen</em>. Esc beendet das Zeichnen und lässt die Linie offen; klicke sie später an, um weiterzumachen.</li>
+<li><strong>Neben dem Modell beginnen:</strong> klicke neben das Modell und setze weiter Punkte rund um das Rohr, auf oder neben dem Modell. Die Linie wird in der Ansicht gezeichnet und beim Schließen auf die sichtbare Fläche projiziert. Wo die Linie neben dem Modell verläuft, folgt das Decal dem Rand des Rohrs. Ziehen neben dem Modell zeichnet frei und dreht die Ansicht nicht; mit Leertaste + Ziehen drehst du sie beim Zeichnen. Rücktaste entfernt den letzten Punkt, Esc bricht ab.</li>
+</ul>
+<h3>Rechteck, Kreis, Polygon</h3>
+<ul>
+<li><strong>Ziehen</strong> zum Zeichnen. Beim Ziehen wird die Größe in mm angezeigt.</li>
+<li>Rechteck: Umschalt macht ein Quadrat, Alt zeichnet von der Mitte aus. Kreis: Umschalt zieht von Rand zu Rand. Polygon: die Anzahl der <strong>Ecken</strong> (3–64) einstellen; die Zugrichtung bestimmt die Drehung.</li>
+<li><strong>r</strong> rundet die Ecken von Rechtecken und Polygonen ab.</li>
+<li><strong>Pille</strong> (Langloch mit runden Enden): Länge und Breite aufziehen (Alt von der Mitte aus), oder <strong>L × B</strong> in mm in der Werkzeugleiste eingeben und auf das Modell klicken, um eine in genau dieser Größe zu platzieren.</li>
+<li>Formen werden aus deiner Ansicht auf die Fläche projiziert — dreh die Ansicht, um sie an einem Rohr auszurichten. Sie dürfen über das Rohr hinausgehen; das Decal endet am Rand des Rohrs.</li>
+<li><strong>Auf Spiegel zentrieren</strong> (nur im Spiegelmodus) setzt die Mitte der Form auf die Mittelebene, damit sie genau mittig liegt.</li>
+</ul>
+<p>Nach dem Zeichnen wird jedes Decal automatisch abgewickelt. Das Dehnungs-Etikett in der Liste zeigt, wie gut es anliegt.</p>
+<hr>
+<h2>5. Punkte bearbeiten</h2>
+<p>Wähle <strong>Bearbeiten</strong> und klicke ein Decal an.</p>
+<h3>Auswählen</h3>
+<ul>
+<li>Klicke einen Punkt, um ihn auszuwählen. Umschalt-Klick fügt Punkte hinzu oder entfernt sie; mit Umschalt einen Rahmen ziehen wählt mehrere. Strg+A wählt alle Punkte des Decals.</li>
+<li><strong>F</strong> zoomt auf die Auswahl.</li>
+</ul>
+<h3>Kontur ändern</h3>
+<ul>
+<li><strong>Ziehen</strong> verschiebt Punkte; Umschalt für feine Bewegungen; Pfeiltasten schieben.</li>
+<li><strong>Strg-Klick</strong> auf die Linie oder das Modell fügt einen Punkt hinzu; <strong>Alt-Klick</strong> löscht einen Punkt.</li>
+<li>Einen Punkt auf seinen Nachbarn ziehen führt beide zusammen, oder mehrere auswählen und <strong>M</strong> drücken (<em>Zusammenführen</em>).</li>
+<li><strong>Löschen</strong> entfernt die ausgewählten Punkte.</li>
+<li><strong>Teilen:</strong> zwei Punkte ausgewählt — die Kontur zwischen ihnen teilen; ein Punkt — die Kontur dort öffnen.</li>
+</ul>
+<h3>Punkttypen</h3>
+<ul>
+<li><strong>Auto</strong> — Anfasser folgen den Nachbarpunkten (weich, automatisch).</li>
+<li><strong>Glatt</strong> — bearbeitbare Anfasser, die in einer Linie bleiben.</li>
+<li><strong>Geknickt</strong> — Anfasser bewegen sich unabhängig, für einen Knick.</li>
+<li><strong>Ecke</strong> — scharfe Ecke ohne Anfasser.</li>
+</ul>
+<p>Zieh die pinken Anfasser, um die Kurve zu biegen; Alt-Ziehen trennt sie.</p>
+<h3>Punktwerkzeuge</h3>
+<ul>
+<li><strong>Kurve glätten / Alle glätten</strong> — gleicht unruhige Punkte aus und gibt ihnen automatische Anfasser. Nochmal klicken glättet weiter.</li>
+<li><strong>Ecken abrunden / Alle abrunden</strong> mit Radius <strong>r</strong> in mm.</li>
+<li><strong>Vereinfachen / Alle vereinfachen</strong> mit Toleranz <strong>±</strong> in mm — entfernt Punkte, die die Form nicht braucht (dezimieren). Nützlich nach Freihandzeichnen oder SVG-Import.</li>
+</ul>
+<h3>Live-Abwicklung</h3>
+<p><strong>Live-Abwicklung</strong> ist standardmäßig aus: Änderungen zeichnen nur die Kontur neu, das Decal zeigt <strong>nicht abgewickelt</strong> und fehlt auf dem Bogen, bis du <strong>Abwickeln</strong> (Taste <strong>U</strong>) drückst, wenn die Form fertig ist. Schalte <strong>Live-Abwicklung</strong> ein (Taste <strong>L</strong>), um nach jeder Änderung abzuwickeln, praktisch für kleine Korrekturen, aber langsamer bei großen Rahmen. Beim ersten Wechsel in Bearbeiten erklärt ein Hinweis das (<em>Nicht mehr anzeigen</em> anhaken, um ihn auszublenden). Der Bogen-Tab, Export, Kombinieren und Entlastungsschnitte wickeln Wartendes von selbst ab. Mit ausgewähltem Decal wickelt <strong>Abwickeln</strong> nur dieses ab; die anderen geänderten warten, bis du Abwickeln ohne Auswahl drückst (der Export wickelt sie sowieso ab). Viele Decals werden nacheinander mit Fortschrittsanzeige abgewickelt, damit der Browser nicht meint, die Seite sei hängen geblieben.</p>
+<hr>
+<h2>6. Verschieben, Drehen, Skalieren</h2>
+<p>Beim Bearbeiten zeigt das ausgewählte Decal einen <strong>Gizmo</strong>:</p>
+<ul>
+<li><strong>Mittelgriff</strong> — ziehen zum Verschieben.</li>
+<li><strong>Knopf</strong> (oder der gestrichelte Ring) — ziehen zum Drehen. Umschalt: 15°-Schritte.</li>
+<li><strong>Eckquadrate</strong> — ziehen zum Skalieren. Umschalt: 5-%-Schritte.</li>
+</ul>
+<p>Du kannst auch innerhalb des ausgewählten Decals ziehen, um es zu verschieben, mit <strong>Strg + Scrollen</strong> drehen und mit <strong>Alt + Scrollen</strong> skalieren.</p>
+<p>Mit <strong>zwei oder mehr ausgewählten Punkten</strong> wirken Gizmo und Scroll-Kürzel nur auf diese Punkte.</p>
+<p><strong>Maße.</strong> Beim Ziehen zeigt ein Etikett neben dem Zeiger die Werte: für ein Decal, wie weit es entlang der Fläche verschoben wurde, den Winkel, die Größe in % und seine flache Größe in mm; für einen Punkt, wie weit er verschoben wurde (mit den X-/Y-/Z-Anteilen) und den Abstand zu den Nachbarpunkten; für einen Anfasser seine Länge. Beim Zeichnen mit dem Stift zeigt das Etikett die Länge des nächsten Segments und der ganzen Linie.</p>
+<h3>Verschieben entlang</h3>
+<p><em>Frei | X | Y | Z</em> in der Punktleiste. Frei verschiebt über die Fläche; X, Y oder Z sperrt die Bewegung auf diese Achse (eine gestrichelte Hilfslinie zeigt sie). Beim Ziehen eines Decals oder von Punkten kannst du <strong>X</strong>, <strong>Y</strong> oder <strong>Z</strong> drücken, um zu sperren, und dieselbe Taste nochmal, um freizugeben.</p>
+<h3>Drehen um</h3>
+<p><em>Ansicht | Fläche | X | Y | Z</em> in der Punktleiste.</p>
+<ul>
+<li><strong>Ansicht</strong> — dreht das Decal so, wie du es siehst, um die Blickachse, und legt es wieder auf die Fläche.</li>
+<li><strong>Fläche</strong> — dreht es auf der Fläche um die Flächennormale in seiner Mitte. Behält die echte Größe.</li>
+<li><strong>X / Y / Z</strong> — dreht es um diese Weltachse durch die Mitte des Rohrs darunter. Drehen um die eigene Achse des Rohrs schiebt das Decal um das Rohr herum.</li>
+</ul>
+<p>Verschieben und Drehen um die <em>Fläche</em> behalten die echte Größe des Decals auf einem Rohr. <em>Ansicht</em>, <em>X</em>, <em>Y</em> und <em>Z</em> projizieren das Decal zurück auf die Fläche, was seine echte Größe auf einem gewölbten Rohr verändern kann — prüfe das Dehnungs-Etikett.</p>
+<h3>Das Decal-Panel</h3>
+<p>Im Bearbeiten-Modus, mit einem geschlossenen Decal ausgewählt, gibst du im Panel <strong>Decal</strong> genaue Werte ein:</p>
+<ul>
+<li><strong>Verschieben X / Y / Z</strong> — verschiebt das Decal um diese Strecken in mm, entlang der Fläche.</li>
+<li><strong>Start / Ende</strong> (Rahmen aus Geometrie) — der Abstand vom Decal zu jedem Ende des Rohrs, auf dem es sitzt (gemessen entlang der Rohrmittellinie). Gib einen neuen Wert ein, um das Decal entlang des Rohrs zu schieben.</li>
+<li><strong>Drehen ° / Größe %</strong> — dreht (um die Achse aus <em>Drehen um</em>) und skaliert das Decal um die eingegebenen Werte.</li>
+<li><strong>Versatz → Vergrößern / Verkleinern</strong> — schiebt die ganze Kontur um den Abstand nach außen oder innen, entlang der Fläche. Kurven bleiben glatt, Ecken bleiben spitz.</li>
+<li><strong>An Decals einrasten</strong> mit <strong>Abstand</strong> — beim Ziehen rastet die Kante eines Decals genau mit diesem Abstand an einem Nachbar-Decal ein und gleitet daran entlang. Weiter drücken löst es wieder.</li>
+<li><strong>In Bibliothek speichern</strong> — behält das Decal als Vorlage, die du auf jedem Rahmen wieder platzieren kannst (siehe <em>Projekte speichern</em>).</li>
+</ul>
+<hr>
+<h2>7. Spiegelmodus</h2>
+<p><strong>Spiegeln</strong> ist standardmäßig an. Decals bekommen eine gespiegelte Kopie auf der anderen Rahmenseite.</p>
+<ul>
+<li><strong>Ebene</strong> wählt die Spiegelebene (auto, links | rechts, vorne | hinten, oben | unten).</li>
+<li>Punkte nahe der pinken Mittelebene rasten dort ein und verbinden sich mit ihrem Spiegelbild. <strong>Fangen</strong> stellt den Abstand in mm ein.</li>
+<li><strong>Naht-Fang</strong> (Taste <strong>Q</strong>) schaltet das ab: Punkte bleiben nahe der Naht genau dort, wo du sie setzt; an der Ebene halten sie nur an, statt sie zu überqueren. Ein Punkt auf der Ebene löst sich, wenn du ihn weiter als den Fangabstand (mindestens 3 mm) ziehst.</li>
+<li><strong>Verbinden</strong> (in der Zeile des Decals) legt fest, ob beide Seiten über die Mittellinie ein Teil sind oder zwei getrennte gespiegelte Teile, die sich dort nur berühren.</li>
+<li>Eine Form, die ganz um ein Rohr läuft, wird nie zu einem Ring geschlossen: Sie verbindet sich an einer Strecke der Mittellinie und bleibt an der anderen offen, lässt sich also immer zu einem flachen Teil abwickeln.</li>
+<li>Sobald sich ein Teil um ein Rohr schließt, fragt FitFlat, wo die Naht hin soll (unten, oben, hinten oder vorne), und zeigt sie am Modell als gestrichelte Linie. <strong>Naht</strong> in der Zeile des Decals ändert sie später.</li>
+<li>Wo ein gespiegeltes Decal an der Mittellinie entlangläuft, ist jedes Stück davon eine <strong>Kante</strong> mit einem kleinen nummerierten Schild am Modell: ein Kettenglied heißt <strong>verbunden</strong> (beide Seiten sind dort ein Stück), eine Schere heißt <strong>Naht</strong> (die Folie ist dort offen, gestrichelte Linie). Klick aufs Schild schaltet um. Bei einem Decal, das ums Rohr geht, muss mindestens eine Kante offen bleiben (standardmäßig die unten); alle anderen können verbunden bleiben, Öffnungen dazwischen werden wie Löcher ausgeschnitten. Verbindest du die letzte offene Kante, fragt FitFlat, welche stattdessen offen bleibt (fahr über eine Zeile, dann leuchtet die Kante auf). Alle Kanten offen ergibt zwei einzelne Stücke.</li>
+<li>Eine Form, die auf dem Rohr liegt und Öffnungen an der Mittellinie hat (sie geht nicht ums Rohr herum), ist frei: jede Kante startet verbunden, jede Öffnung wird wie ein Subtract-Loch ausgeschnitten. Mach beliebige Kanten zur Naht, eine, mehrere oder keine; eine Naht öffnet die Folie nur dort.</li>
+<li>Das Messer schneidet auch Nähte: Ein Schnitt entlang der Mittellinie teilt ein verbundenes Decal in seine zwei Seiten, und sie bleiben getrennt, bis du <strong>Verbinden</strong> drückst.</li>
+<li>Ein Decal, das auf der Mittelebene beginnt und endet, wird <strong>ein symmetrisches Decal</strong> über die Mitte — du bearbeitest eine Hälfte, die andere folgt.</li>
+<li>Eine Form oder Stift-Kontur, die die Mittelebene kreuzt, wird dort geschnitten und zu einem symmetrischen Decal (keine überlappenden Kopien).</li>
+<li><strong>Anwenden</strong> (in der Decal-Liste) macht aus dem gespiegelten Teil eine echte, eigenständig bearbeitbare Kontur.</li>
+</ul>
+<hr>
+<h2>8. Messer</h2>
+<p>Wähle <strong>Messer</strong> und klicke Punkte in der Ansicht — auf oder neben dem Modell.</p>
+<ul>
+<li>Eine Linie <strong>über ein Decal</strong> teilt es. Zieh sie über die Ränder hinaus.</li>
+<li>Klicke <strong>erneut auf den ersten Punkt</strong>, um eine Schleife zu schließen: <em>Schnitt anwenden</em> schneidet diese Fläche aus den überlappten Decals oder lässt ein Loch, wenn sie innen liegt.</li>
+<li><strong>Durchschneiden</strong> (standardmäßig an, Taste <strong>T</strong>) schneidet jede Fläche unter der Linie, vorne und hinten. Aus: nur die sichtbare Seite. Es gibt das nur bei ausgeschaltetem <strong>Spiegeln</strong>: Mit Spiegeln schneidet das Messer die Seite, die du siehst, und der Schnitt wird auf die andere Seite gespiegelt.</li>
+<li>Im Spiegelmodus werden Schnitte auf die andere Seite gespiegelt; ein Schnitt, der an der Mittellinie beginnt oder endet, läuft darüber hinweg weiter.</li>
+<li><strong>Schnitt anwenden</strong> (Enter) wendet an, <strong>Löschen</strong> (Esc) entfernt die Linie, Rücktaste entfernt den letzten Messerpunkt.</li>
+<li>Gesperrte Decals werden nicht geschnitten.</li>
+</ul>
+<hr>
+<h2>9. Decals kombinieren</h2>
+<p>Wähl ein Decal und klick dann mit <strong>Shift</strong> weitere an (am Modell oder in der Liste). Die zusätzlichen werden blau, und das <strong>Optionen</strong>-Feld zeigt den ersten Namen und wie viele andere, darunter die Knöpfe.</p>
+<ul>
+<li><strong>Vereinigen</strong> verbindet alle zu einer Form.</li>
+<li><strong>Abziehen</strong> schneidet alle blauen Formen aus der ersten aus (<strong>Tauschen</strong> wechselt, welche ausgeschnitten wird).</li>
+<li><strong>Schnittmenge</strong> behält nur die Fläche, die alle gemeinsam haben.</li>
+</ul>
+<p>Nach jeder Kombination fragt FitFlat:</p>
+<ul>
+<li><strong>Bearbeitbar lassen</strong>: Die Originale bleiben im Ergebnis. Wähl das kombinierte Teil, dann erscheinen seine Teile darunter in der Liste (und als dünne Linien am Modell); ändere eins, und das Ergebnis zieht mit. <strong>Anwenden</strong> in der Zeile legt es fest, <strong>Trennen</strong> holt die Originale zurück. Wer die Punkte des kombinierten Teils selbst bearbeitet, legt es damit ebenfalls fest.</li>
+<li><strong>Anwenden</strong>: Das Ergebnis wird sofort eine normale Kontur.</li>
+</ul>
+<p>Mit <strong>Nicht mehr fragen</strong> bleibt deine Wahl. Neue Punkte entstehen nur dort, wo sich Konturen kreuzen. Formen mit Löchern (wie ein Donut) bleiben ein Decal mit Loch. Im Spiegelmodus werden die gezeichneten Hälften kombiniert, und das Ergebnis bleibt gespiegelt, damit beide Seiten passen.</p>
+<hr>
+<h2>10. SVG-Grafik importieren</h2>
+<p><strong>SVG importieren</strong> (oder eine <code>.svg</code> hineinziehen). Jede geschlossene Form wird ein bearbeitbares Decal; Löcher bleiben erhalten.</p>
+<ol>
+<li>Echte <strong>Breite/Höhe</strong> (Proportionen beibehalten) und <strong>Drehung</strong> einstellen.</li>
+<li><strong>Auf die Fläche wickeln</strong> (behält echte Maße wie auf das Rohr gelegte Folie — am besten für Decals) oder <strong>Aus der Ansicht projizieren</strong> (sieht aus diesem Winkel richtig aus, wird auf Rundungen aber gedehnt).</li>
+<li>Optional auf die andere Seite <strong>spiegeln</strong>.</li>
+<li>Über das Modell fahren, um die orange Vorschau zu sehen, klicken zum Platzieren. Alt + Scrollen ändert die Größe, Strg + Scrollen dreht (Umschalt für größere Schritte, eingerastet auf die gewählten Schritte). <strong>Anwenden</strong> (Enter) fügt hinzu; woanders klicken verschiebt.</li>
+</ol>
+<p>Wandle Live-Text vorher in deinem Grafikprogramm in Pfade um.</p>
+<hr>
+<h2>11. Die Decal-Liste</h2>
+<p>Jede Zeile zeigt die Farbe des Decals (auf den Punkt klicken, um eine aus der Palette, eine beliebige Farbe oder einen Hex-Code zu wählen; <em>Für neue Decals verwenden</em> gibt sie auch neuen Decals; Löcher behalten die Farbe ihres Decals), seinen Namen (anklicken zum Umbenennen), seine flache Größe in mm und seine <strong>Dehnung</strong>:</p>
+<ul>
+<li><p>grün — liegt flach ohne Dehnung;</p>
+</li>
+<li><p>gelb — leichte Dehnung, für Folie meist kein Problem;</p>
+</li>
+<li><p>rot — die Folie kann Falten werfen; setze einen Entlastungsschnitt oder teile das Decal.</p>
+</li>
+<li><p>ein lila <strong>Falten</strong>-Etikett — das flache Teil ist irgendwo größer als der Rahmen: dort hat die Folie zu viel Material und kann Falten werfen.</p>
+</li>
+</ul>
+<p><strong>Dehnung</strong> in der Ansichtsleiste färbt jedes Decal auf dem Modell und jedes Teil auf dem Bogen in zwei Skalen: grün → gelb → rot, wo sich die Folie <strong>dehnen</strong> muss, grün → hellblau → dunkelblau, wo sie zu viel Material hat und <strong>Falten</strong> werfen kann. Falten zählen ab der halben Dehnungsgrenze, weil Folie sie schlechter verträgt. Falten gehören zu Wölbungen: eine V-Kerbe oder <strong>Folie auf Spannung</strong> nimmt sie heraus.</p>
+<p>Schaltflächen in der Zeile: <strong>Spiegeln</strong>, <strong>Anwenden</strong> (Spiegelung), <strong>Umkehren</strong> (die Folie deckt die Fläche außerhalb der Kontur statt innerhalb, z. B. um ein Rohrende), <strong>Lösen</strong> (ein Loch zu einem eigenen Teil machen), <strong>Duplizieren</strong>, <strong>🔒 Sperren</strong>, <strong>Löschen</strong>.</p>
+<p><strong>Duplizieren</strong> (oder <strong>Strg+D</strong>) kopiert das Decal mit seinen Löchern und der Spiegel-Einstellung und legt die Kopie direkt daneben auf die Fläche, auf derselben Seite der Spiegelebene. Die Kopie ist ausgewählt, du kannst sie also gleich mit dem Gizmo an ihren Platz ziehen. Weiteres Duplizieren reiht weitere Kopien auf.</p>
+<p><strong>Vorgeschlagene Schnitte</strong> erscheinen, wenn ein Decal irgendwo zu viel Folie hat. FitFlat sucht die gespannten Stellen am abgewickelten (flachen) Decal und plant dort jeden Schnitt als geraden Schnitt vom Rand, im rechten Winkel, wie auf einem vorgeschnittenen Kit-Bogen. Sie erscheinen als rot gestrichelte Linien auf dem Bogen (und am Modell, solange das Messer aktiv ist):</p>
+<ul>
+<li><strong>V-Kerbe</strong> (rotes Schild, z. B. <em>V 9°</em>), wo die Folie zu groß ist und Falten werfen würde, typisch an Wölbungen und Rohrenden. Die Folie bekommt einen Schnitt vom Rand, der sich auf dem Schneidbogen zu einem sauberen V öffnet und sich am Rahmen wieder schließt; es bleibt nichts frei.</li>
+<li><strong>Sättel bekommen keinen Vorschlag.</strong> Wo der Rahmen sattelförmig ist, etwa an der Hohlkehle zwischen zwei Rohren, braucht er mehr Folie, als ein flacher Bogen hat: ein V nimmt nur Folie weg und ein Schlitz ließe eine Lücke. Dort kommt der Rand etwas kürzer heraus und wird beim Aufbringen gedehnt (rot). Wenn das mehr ist, als deine Folie aushält, teil das Decal dort selbst mit dem Messer.</li>
+</ul>
+<p>Jedes V-Kerben-Schild zeigt die Öffnung des V in Grad und seine Breite am Rand in mm, und das V ist am Modell eingezeichnet. Klick auf einen Vorschlag auf dem Bogen setzt diesen Schnitt. <strong>Jeder Schnitt schließt sich am Rahmen:</strong> beide Seiten des V treffen beim Aufbringen wieder zusammen, es bleibt nichts frei. Auf dem Bogen öffnet er sich als V, und die Breite dieses V ist die Folie, die herauskommt. FitFlat wählt die Breite für jeden neuen Schnitt, indem es mehrere probiert und die nimmt, die rundherum am wenigsten Dehnung und Überschuss lässt, gemessen an den Grenzen der Folie. Selbst ändern auf dem Bogen: den gelben Punkt an der Ecke des V ziehen, um es zu öffnen oder zu schließen (die Beschriftung zeigt die Basis des V, die Folie, die am Rand herauskommt, in mm; ganz zu ist ein einfacher Schlitz). Die Farben zeigen das Ergebnis sofort: zu schmal lässt Rot (Dehnung), zu breit nimmt zu viel weg und wird blau (Überschuss). Eine V-Kerbe selbst setzen: mit dem <strong>Messer</strong> eine Linie zeichnen, die knapp außerhalb des Decals beginnt und innen aufhört, dann Schnitt anwenden (Enter), oder auf dem Bogen schneiden (siehe Bogen). Bei gespiegelten Decals kommen die Schnitte paarweise gespiegelt und gleich breit: geplant auf deiner Seite, auf die andere übertragen. Jeder Schnitt endet in einem kleinen runden Loch (Teil derselben Schnittlinie), damit die Folie nicht weiterreißt, und ein vorgeschlagener Schnitt bleibt nur, wenn er die Dehnung an seiner Stelle wirklich senkt; die Meldung sagt, um wie viel, und welche Vorschläge weggelassen wurden. <strong>Schnitte bearbeiten:</strong> wähle das Decal im Bearbeiten-Modus, dann bekommt jeder Schnitt Griffe: das <strong>Quadrat</strong> ziehen verschiebt den Anfang am Rand, das <strong>runde</strong> Ende ziehen ändert Länge und Richtung (auf dem Bogen bleibt der Schnitt gerade; seine Breite wird neu gewählt), <strong>×</strong> löscht ihn. Bei gespiegelten Decals folgt das Spiegelbild. Jede Änderung lässt sich rückgängig machen (Strg+Z); <strong>Schnitte entfernen</strong> in der Liste nimmt alle heraus.</p>
+<p><strong>Sperren</strong> macht ein Decal auf dem Modell nicht mehr auswählbar und bearbeitbar, damit du darüber zeichnen kannst. Das Messer lässt gesperrte Decals in Ruhe.</p>
+<h3>Verlauf</h3>
+<p><strong>Verlauf</strong> in der Seitenleiste listet jeden Schritt mit Namen und Uhrzeit. Klick auf einen Schritt, um dorthin zurück- oder wieder vorzugehen; Strg+Z / Strg+Umschalt+Z funktionieren wie gewohnt.</p>
+<hr>
+<h2>12. Bogen und Export</h2>
+<ul>
+<li><strong>Breite, Höhe, Abstand</strong> des Bogens in mm. Die Vorschau zeigt, wie die Teile angeordnet sind und wie viele es sind.</li>
+<li><strong>Weiche Farben:</strong> Die Farben für Dehnung und Überschuss gehen auf Modell, Bogen und im Export weich ineinander über, statt jedes Dreieck zu zeigen.</li>
+<li><strong>Abwicklungen bleiben erhalten:</strong> Jede Abwicklung wird auch in diesem Browser aufbewahrt. Öffnest du ein Projekt erneut oder lädst die Seite neu, kommen die Abwicklungen von dort, und nur geänderte Decals werden neu abgewickelt. Der Browser behält die letzten 300.</li>
+<li><strong>Dehnungskarte im Export:</strong> <strong>Dehnungskarte</strong> in den Bogen-Einstellungen anhaken, dann bekommt die SVG eine zusätzliche Ebene unter den Schnittlinien: jedes Teil in seinen Farben für Dehnung und Überschuss, die vorgeschlagenen V-Kerben rot gestrichelt und eine Legende unter dem Bogen mit Folie und Grenzen. In Illustrator, Inkscape oder Affinity öffnen, um Schnitte von Hand zu planen. Die Ebene vor dem Schneiden ausblenden oder löschen.</li>
+<li><strong>Vorgeschlagene Schnitte erscheinen auf dem flachen Bogen</strong> (für das ausgewählte Decal oder alle Decals bei eingeschalteter Dehnung) und als gestrichelte Linien am Modell, solange das <strong>Messer</strong> aktiv ist, damit du an ihnen entlang schneiden kannst. Klick auf einen auf dem Bogen setzt ihn.</li>
+<li><strong>Vorgeschlagene V-Kerben:</strong> Wo ein Teil zu viel Folie hat, zeigen rote gestrichelte Linien auf dem Bogen vorgeschlagene V-Kerben. Klick eine an, um sie zu schneiden: FitFlat schneidet am Rahmen, wickelt neu ab und zeigt das Ergebnis auf dem Bogen und am Modell, wo du sie im Bearbeiten-Modus mit ihren Griffen anpassen kannst. Strg+Z macht sie rückgängig.</li>
+<li><strong>Kerben-Werkzeug (V):</strong> Der Knopf <strong>V</strong> über der Bogenvorschau schaltet das Kerben-Werkzeug ein. Es hat oben in seinem Feld zwei Modi. <strong>Kerbe hinzufügen</strong> (Fadenkreuz, Taste <strong>A</strong> wechselt): Klick ein Teil nah am Rand an, am Außenrand oder am Rand eines Lochs darin, um dort eine V-Kerbe mit runder Spitze zu schneiden; eine gelbe Vorschau zeigt, wo sie hinkommt. Nach einer Kerbe geht das Werkzeug zurück auf <strong>Auswählen</strong>, damit ein verirrter Klick keine weitere schneidet; Umschalt-Klick fügt weitere hinzu. Ein Klick direkt neben einer Kerbe wählt diese aus, statt eine zweite zu schneiden. In <strong>Auswählen</strong> wirkt nur ein Klick auf eine Kerbe auf Kerben; ein Klick auf ein Teil wählt sein Decal aus (zum Drehen), und Ziehen woanders verschiebt den Bogen. Stell <strong>Breite</strong> (am Rand), <strong>Länge</strong> (ins Teil) und <strong>Spitze r</strong> (Radius der runden Spitze, damit die Folie nicht einreißt) unter der Vorschau ein oder wähl eine Vorlage (Kleines V, Mittleres V, Langes V, Breites V, Schlitz). <strong>Als Vorlage speichern</strong> behält deine eigenen Werte in diesem Browser. <strong>Esc</strong>, ein Klick auf den leeren Bogen oder <strong>Kerbe hinzufügen</strong> lässt die ausgewählte Kerbe los; ohne ausgewählte Kerbe gelten die Werte im Feld für neue Kerben. In Auswählen klick eine Kerbe an, um sie auszuwählen, zieh sie dann am Rand entlang oder schieb sie mit den Pfeiltasten (1 mm, Umschalt: 5 mm), ändere ihre Werte oder drück Entf. <strong>Vergrößern</strong> zeigt die Teile groß zum Arbeiten. <strong>In Dehnung einrechnen</strong> (standardmäßig an) lässt die Abwicklung die Kerbe als Schlitz entlang ihrer Mittellinie behandeln: Die Folie darf sich dort öffnen oder schließen, wie der Rahmen es braucht, Dehnungsfarben und -werte zählen die Kerbe also mit, und ein Hinweis zeigt die Dehnung vorher und nachher. Eine Kerbe am Rand eines Lochs wird nur aus dem flachen Teil geschnitten, sie zählt also nicht in der Dehnung mit. Das V wird dann um diesen Schlitz herum ausgeschnitten, und sein rundes Ende reicht bis ans Ende des Schlitzes, damit hinter der Spitze kein Haarschnitt bleibt. Würden die Schlitze die Dehnung verschlechtern, hält die Abwicklung die Folie an den Kerben geschlossen und sagt das. Am Modell wird jede Kerbe als ihr V auf der Oberfläche gezeichnet. Solange das Kerben-Werkzeug an ist, sind die vorgeschlagenen V-Kerben auf dem Bogen nur eine Orientierung: Ein Klick daneben setzt eine Kerbe, er macht nicht diesen Schnitt. Schalt es für eine ausgewählte Kerbe aus (oder ohne Auswahl für neue), dann wird die Kerbe nur aus dem fertigen flachen Teil geschnitten. So oder so wird die Kerbe auf dem Bogen und im SVG/DXF-Export geschnitten; sie ist am Rahmen verankert, bleibt also beim erneuten Abwickeln an ihrem Platz, und das andere Teil eines gespiegelten Decals bekommt dieselbe Kerbe. Reicht eine Kerbe durch das Teil hindurch, warnt FitFlat: Nur das größere Stück bliebe übrig.</li>
+<li><strong>V-Breite:</strong> jeder Schnitt öffnet sich auf dem Bogen als V und schließt sich am Rahmen; bei ausgewähltem Decal hat seine Ecke einen gelben Punkt: ziehen macht das V breiter oder schmaler, bis zum einfachen Schlitz.</li>
+<li><strong>Zoom:</strong> über der Vorschau scrollen zoomt dort, wo der Zeiger ist, Ziehen verschiebt, Doppelklick (oder <strong>Alles</strong>) zeigt wieder den ganzen Bogen. <strong>⤢</strong> öffnet eine große Ansicht über den Bildschirm; Esc schließt sie.</li>
+<li><strong>Namen beschriften</strong>, <strong>Bogenumriss</strong>, <strong>Teile spiegeln</strong> (zum Schneiden von der Rückseite).</li>
+<li><strong>Saubere Kurven</strong> exportiert glatte Bézierkurven mit wenigen Knoten. <strong>±</strong> legt fest, wie weit exportierte Kurven von der abgewickelten Kontur abweichen dürfen (Standard 0,1 mm); höher ergibt weniger, glattere Knoten.</li>
+<li><strong>Rolle</strong> — von der Rolle schneiden: der Bogen wird so lang, wie die Teile es brauchen; die Höhe wird ignoriert.</li>
+<li><strong>Passermarken</strong> — drei Print-and-Cut-Marken in den Ecken; die Teile halten Abstand davon.</li>
+<li><strong>Entgitterrahmen</strong> — ein Schnittrahmen um jedes Teil und den Bogen, damit sich die Restfolie in Streifen abziehen lässt.</li>
+<li><strong>SVG</strong> oder <strong>DXF herunterladen</strong>. Schnittlinien liegen in Millimetern auf der Ebene <code>cut</code>; Beschriftungen, Bogenumriss, Passermarken und Entgitterrahmen liegen auf eigenen Ebenen, damit du sie in der Plotter-Software ausblenden oder nutzen kannst.</li>
+</ul>
+<p>Die Vorschau zeigt Bogengröße, Anzahl der Teile, wie viel Folie genutzt wird und die Fläche. Mit <strong>Dehnung</strong> an sind auch die flachen Teile nach Dehnung eingefärbt.</p>
+<p>Ist ein Teil größer als der Bogen, vergrößere den Bogen oder teile das Decal.</p>
+<h3>Teile auf dem Bogen</h3>
+<p>FitFlat legt die Teile selbst an: Jedes wird so gedreht, dass die Box darum so klein wie möglich ist (lange Seite quer), dann werden sie in Reihen gepackt. Mehrere Reihenfolgen und liegende/stehende Drehungen werden probiert, und die Anordnung mit dem wenigsten Folienverbrauch gewinnt. Um ein Teil selbst zu drehen, wähl sein Decal aus (auf dem Bogen oder in der Liste anklicken): Unter der Vorschau legt <strong>↔</strong> es hin (lange Seite quer) und <strong>↕</strong> stellt es auf, und so bleibt es beim Packen des Bogens; <strong>⟲ 90°</strong> / <strong>⟳ 90°</strong> drehen es, das <strong>°</strong>-Feld nimmt jeden Winkel (Pfeiltasten: 1°, Umschalt: 15°), und <strong>Auto</strong> gibt die Drehung an FitFlat zurück (das es dann aufstellen darf, wenn es so besser passt). Das andere Teil eines gespiegelten Decals dreht sich andersherum, damit beide Spiegelbilder bleiben. Die Drehung wird mit dem Projekt gespeichert und lässt sich rückgängig machen.</p>
+<h3>Folie</h3>
+<p>Wähle unter <strong>Folie</strong> deine Folie (PPF glänzend oder matt, gegossene oder kalandrierte Folie, oder Eigene) und stell die <strong>Max. Dehnung</strong> ein. Die Dehnungsfarben, die Etiketten in der Liste und die Vorschläge für Entlastungsschnitte nutzen diese Grenze. Die Voreinstellungen sind Startwerte; prüfe das Datenblatt deiner Folie.</p>
+<p>Die <strong>Kontur ist nie länger als am Rahmen.</strong> Zu lange Folie am Rand würde Falten werfen, daher behält der Rand bei Wölbungen seine echte Länge und die überschüssige Folie erscheint als Überschuss (blau), die Stelle für eine V-Kerbe: ihre Basis ist die Folie, die herauskommt. Bei sattelförmigen Stellen darf der Rand etwas kürzer als am Rahmen herauskommen, innerhalb der Dehngrenze der Folie, und der Monteur dehnt ihn bis zur Linie (Rot am Rand statt falschem Blau innen). Mit ausgeschaltetem <strong>Folie straff ziehen</strong> behält die Kontur überall genau ihre echte Länge.</p>
+<p><strong>Folie auf Spannung</strong> (standardmäßig an) wickelt so ab, wie ein Folierer die Folie aufbringt: wo der Rahmen gewölbt ist, darf das Schnittteil etwas kleiner als die Fläche werden (bis 60 % der max. Dehnung), nie größer. Die Wölbung geht dann in Spannung, die die Folie verträgt, statt in überschüssige Folie, die Falten wirft. Gerade Rohre bleiben maßhaltig. Ausschalten für exakte Maße überall.</p>
+<h3>Größen (Gradierung)</h3>
+<p>Bei Rahmen aus einer Geometrie-Voreinstellung oder Tabelle mit mehreren Größen listet <strong>Größen</strong> sie auf. Zeichne die Decals einmal auf einer Größe; sie werden entlang jedes Rohrs auf die anderen Größen übertragen — <strong>mit gleichem Abstand zum näheren Rohrende</strong> (an den Verbindungen bleiben sie, wo sie sind) oder <strong>mit der Rohrlänge skaliert</strong>. <strong>Größe zeigen</strong> lädt eine andere Größe mit den übertragenen Decals. <strong>Alle Größen herunterladen</strong> wickelt die Decals für jede angehakte Größe ab und speichert ein SVG mit einem beschrifteten Block je Größe, oder <strong>eine Datei je Größe</strong>.</p>
+<hr>
+<h2>13. Projekte speichern</h2>
+<p>Deine Arbeit wird <strong>in diesem Browser</strong> (auf diesem Computer) gespeichert. Der Projektname in der oberen Leiste zeigt einen Punkt, solange es ungespeicherte Änderungen gibt; ein Klick darauf öffnet <strong>Projekte</strong>.</p>
+<ul>
+<li><strong>Speichern</strong> (Strg+S) speichert das Projekt unter Projekte; beim ersten Mal fragt es nach einem Namen. <strong>Aktuelles als neu speichern</strong> in Projekte behält eine eigene Kopie.</li>
+<li><strong>Projekte</strong> listet deine gespeicherten Projekte mit Bild, Rahmen und Anzahl der Decals. Suchen und sortieren; <strong>Öffnen</strong>, <strong>Umbenennen</strong>, <strong>Duplizieren</strong>, <strong>Herunterladen</strong> (eine <code>.json</code>-Datei) oder <strong>Löschen</strong>.</li>
+<li><strong>Automatisch speichern</strong>: eine Kopie wird als <em>Letzte Sitzung</em> etwa zwei Sekunden nach jeder Änderung gespeichert, beim Wechsel weg vom Tab oder beim Schließen und alle halbe Minute. Nach einem Neuladen oder Absturz bietet FitFlat sie sofort an: <strong>Wiederherstellen</strong> holt sie zurück (sie bleibt auch in Projekte). Neuladen oder Schließen mit ungespeicherten Änderungen lässt den Browser erst nachfragen (<em>Seite verlassen?</em>), und ein Rechtsklick in FitFlat öffnet nicht mehr das Browsermenü mit seinem <em>Neu laden</em>.</li>
+<li><strong>Vorlagen</strong> sind ein Rahmen mit den Decals, die du darauf immer verwendest (zum Beispiel für ein Radmodell). <strong>Aktuelles als Vorlage speichern</strong>, dann öffnet <strong>Neu daraus</strong> eine Kopie als neues Projekt; die Vorlage selbst bleibt unverändert.</li>
+<li><strong>Decal-Vorlagen</strong> sind einzelne Decals, gespeichert mit <em>In Bibliothek speichern</em> im Decal-Panel. <strong>Platziere</strong> eine auf jedem Rahmen wie SVG-Grafik: über das Modell fahren, klicken, anpassen, Anwenden. Lade alle Decal-Vorlagen als eine Datei herunter oder füge Vorlagen aus so einer Datei hinzu.</li>
+<li><strong>Herunterladen</strong> speichert eine Vorlage als SVG-Datei in mm, <strong>Alle herunterladen</strong> alle in einer Datei, <strong>Aus Dateien hinzufügen…</strong> lädt SVG-Dateien (je mit geschlossenen Umrissen, in mm) oder eine solche Datei.</li>
+<li><strong>Vorlagenordner…</strong> (im Tab Decal-Vorlagen) lädt und speichert Vorlagen in einem eigenen Ordner, z. B. einem gemeinsamen Ordner im Firmennetz, getrennt vom Ort deiner Projekte. Jede Vorlage dort ist eine SVG-Datei, und jede SVG, die du in den Ordner kopierst, erscheint als Vorlage. <strong>Diesen Ordner nicht mehr nutzen</strong> speichert Vorlagen wieder bei den Projekten.</li>
+<li><strong>Öffnen</strong> in der oberen Leiste öffnet weiterhin Dateien: Modelle (.glb, .obj, .stl), Projekte (.json) und SVG-Grafik.</li>
+</ul>
+<p>Der Browserspeicher gehört zu diesem Browser auf diesem Computer. Um Arbeit auf einen anderen Computer zu bringen oder als Sicherung, nutze <strong>Herunterladen</strong> und öffne die Datei dort.</p>
+<h3>Projekte in einem Ordner speichern</h3>
+<p>Beim ersten Start fragt FitFlat, wo deine Projekte liegen sollen: <strong>Ordner wählen …</strong> oder <strong>Im Browser behalten</strong>. Ändern kannst du das jederzeit unter <strong>Einstellungen → Projekte</strong> oder in <strong>Projekte</strong> mit <strong>Ordner verwenden …</strong> / <strong>Ordner wechseln …</strong>.</p>
+<p>Standardmäßig bleibt alles im Browser. In <strong>Projekte</strong> speichert <strong>Ordner verwenden …</strong> Projekte, Startpunkte und Decal-Vorlagen stattdessen als Dateien in einem Ordner deiner Wahl: auf der Festplatte, auf einem USB-Stick oder auf einem Netzlaufwerk der Firma.</p>
+<ul>
+<li>Jedes Projekt ist eine <code>.fitflat.json</code>-Datei mit dem Projektnamen; sie lässt sich auch mit <strong>Öffnen</strong> laden. Startpunkte landen im Unterordner <em>Starting points</em>, die letzte Sitzung in <em>Autosave</em>, Decal-Vorlagen in <em>FitFlat templates.json</em>.</li>
+<li>Umbenennen, Duplizieren und Löschen in Projekte ändern die Dateien im Ordner.</li>
+<li><strong>Browser-Projekte hierher kopieren</strong> kopiert, was du im Browser gespeichert hast, in den Ordner. <strong>Diesen Browser verwenden</strong> schaltet zurück; der Ordner bleibt, wie er ist.</li>
+<li>Der Browser fragt einmal um Erlaubnis, den Ordner zu nutzen. Nach einem Neustart fragt er eventuell erneut: Projekte öffnen und <strong>Wieder verbinden</strong> klicken.</li>
+<li>Ordner funktionieren in Chrome und Edge. Firefox und Safari speichern Projekte im Browser; dort Herunterladen und Öffnen nutzen.</li>
+</ul>
+<hr>
+<h2>14. Panels und Sprache</h2>
+<ul>
+<li>Jedes Panel hat einen <strong>Griff</strong> (⋮⋮) und eine <strong>Nadel</strong>. Zieh ein Panel an eine beliebige Stelle; leg es nahe einem Rand oder in einer Ecke ab, um es dort anzuheften. Die Nadel löst ein angeheftetes Panel oder heftet ein freies am nächsten Rand an.</li>
+<li>Panels überlappen sich nie: ein Panel im Weg weicht aus. Leg ein Panel neben ein anderes, und es rastet daran ein, so kannst du Panels stapeln.</li>
+<li>Jedes Panel hat eine <strong>Dreh</strong>-Taste, um zwischen Zeile und Spalte zu wechseln, und eine <strong>Einklapp</strong>-Taste (⌄), die es auf seinen Namen zusammenklappt; ein weiterer Klick öffnet es wieder.</li>
+<li>Am linken oder rechten Rand angeheftet steht ein Panel als Spalte, oben oder unten liegt es als Zeile (außer du hast es selbst gedreht).</li>
+<li><strong>Layout</strong> in der oberen Leiste wechselt zwischen Panel-Anordnungen: <em>Zeichnen</em>, <em>Bearbeiten</em> und <em>Aufgeräumt</em>. Ordne die Panels nach Wunsch an und wähle <em>Aktuelle behalten…</em>, um diese Anordnung in der gezeigten zu speichern.</li>
+<li><strong>Panels zurücksetzen</strong> (im Ansicht-Panel) stellt alles wieder her. Dein Layout wird gespeichert.</li>
+<li><strong>EN | DE</strong> wechselt die Sprache. Deutschsprachige Browser starten auf Deutsch.</li>
+</ul>
+<hr>
+<h2>15. Tastenkürzel</h2>
+<table>
+<thead>
+<tr>
+<th>Taste</th>
+<th>Aktion</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>D / V / K</td>
+<td>Zeichnen / Bearbeiten / Messer</td>
+</tr>
+<tr>
+<td>Strg+Z / Strg+Umschalt+Z (Strg+Y)</td>
+<td>Rückgängig / Wiederholen</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>Form schließen · Messerschnitt anwenden · Platzierung anwenden</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Zeichnen beenden · Messer löschen · Abbrechen</td>
+</tr>
+<tr>
+<td>Rücktaste / Entf</td>
+<td>Ausgewählte Punkte löschen · ohne ausgewählte Punkte das ausgewählte Decal · letzten Messer- oder Konturpunkt entfernen</td>
+</tr>
+<tr>
+<td>Strg+A</td>
+<td>Alle Punkte des Decals auswählen</td>
+</tr>
+<tr>
+<td>Strg+D</td>
+<td>Ausgewähltes Decal duplizieren</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Ausgewählte Punkte zusammenführen</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Auf Auswahl zoomen</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Live-Abwicklung an / aus</td>
+</tr>
+<tr>
+<td>U oder Umschalt+Leertaste</td>
+<td>Geänderte Decals abwickeln (bei ausgeschalteter Live-Abwicklung)</td>
+</tr>
+<tr>
+<td>Pfeiltasten (Umschalt)</td>
+<td>Ausgewählte Punkte schieben</td>
+</tr>
+<tr>
+<td>X / Y / Z (beim Ziehen)</td>
+<td>Bewegung auf eine Achse sperren</td>
+</tr>
+<tr>
+<td>Strg + Scrollen / Alt + Scrollen</td>
+<td>Decal oder Auswahl drehen / skalieren (Umschalt: größere Schritte)</td>
+</tr>
+<tr>
+<td>Alt + Scrollen / Ziehen (in Bearbeiten nichts ausgewählt)</td>
+<td>Präzision: Ansicht mit einem Fünftel der Geschwindigkeit zoomen, drehen und verschieben</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Messer: Durchschneiden an/aus</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>Spiegel: Naht-Fang an/aus</td>
+</tr>
+<tr>
+<td>1 / 3 / 7</td>
+<td>Ansicht rechts / vorne / oben (Strg: links / hinten / unten)</td>
+</tr>
+<tr>
+<td>4 / 6, 8 / 2</td>
+<td>Ansicht um 45° drehen / kippen</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Perspektive / Ortho</td>
+</tr>
+<tr>
+<td>0 (Pos1)</td>
+<td>Rahmen einpassen</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Raster an/aus</td>
+</tr>
+<tr>
+<td>Alt+Z</td>
+<td>Rahmen durchsichtig an/aus</td>
+</tr>
+<tr>
+<td>R, [ , ]</td>
+<td>SVG-Platzierung: drehen, kleiner, größer</td>
+</tr>
+<tr>
+<td>Leertaste + Ziehen</td>
+<td>Ansicht drehen (auch über dem Modell)</td>
+</tr>
+</tbody></table>
+<p>Auf dem Mac ⌘ statt Strg verwenden.</p>
+<hr>
+<h2>16. Tipps und Problemlösung</h2>
+<ul>
+<li><strong>„Die Kontur springt auf ein getrenntes Teil des Modells“</strong> — halte jedes Decal auf einer zusammenhängenden Fläche (einem Rohr).</li>
+<li><strong>„Diese Form umschließt ein Rohr ganz“</strong> — lass eine kleine Lücke, damit die Folie flach liegen kann.</li>
+<li><strong>Hohe Dehnung (rot)</strong> — schalte <em>Dehnung</em> ein, um zu sehen, wo Entlastungsschnitte hingehören, drück <em>Entlastungsschnitte</em> in der Liste, mach das Decal um das Rohr herum schmaler oder teile es mit dem Messer.</li>
+<li><strong>Modell wirkt winzig oder riesig, oder Zoomen fühlt sich falsch an</strong> — die Einheit stimmt nicht. Wähle die richtige unter <em>Modelleinheit</em> (obere Leiste) oder öffne das Modell neu.</li>
+<li><strong>Zu viele Punkte</strong> — nutze <em>Vereinfachen</em>. Für den Export erhöhe die Toleranz <strong>±</strong> unter <em>Saubere Kurven</em>.</li>
+<li><strong>Ein Decal lässt sich nicht anklicken, weil ein anderes darüber liegt</strong> — sperre das störende.</li>
+<li><strong>Auf der Rückseite zeichnen</strong> — mach den Rahmen durchsichtig (Alt+Z) oder dreh die Ansicht.</li>
+<li>Das Werkzeug läuft vollständig in deinem Browser; nichts wird hochgeladen.</li>
+</ul>
+<hr>
+<p>© 2026 Max Soldatkin. Frei für private und andere nicht-kommerzielle Nutzung unter der <a href="LICENSE.md">PolyForm Noncommercial License 1.0.0</a>. Jede kommerzielle Nutzung braucht eine schriftliche Erlaubnis.</p>
+</main></body></html>

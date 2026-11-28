@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FitFlat</title>
+<link rel="icon" href="icon.png">
+<style>
+:root{ --bg:#EEF0F4; --surface:#fff; --ink:#1D2129; --mute:#6B7280; --fill:#EEF0F3; --accent:#0A6CFF; --bad:#D93F3F; color-scheme:light dark; }
+@media (prefers-color-scheme: dark){ :root{ --bg:#16181C; --surface:#1F2228; --ink:#E8EAEE; --mute:#9AA1AC; --fill:#2A2E35; --accent:#3D8BFF; } }
+*{ box-sizing:border-box; }
+html, body{ height:100%; margin:0; }
+body{ display:flex; align-items:center; justify-content:center; background:var(--bg); color:var(--ink); font:15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif; }
+.card{ width:min(400px, calc(100vw - 32px)); background:var(--surface); border-radius:20px; padding:34px 32px 26px; box-shadow:0 24px 70px rgba(0,0,0,.14); text-align:center; }
+.card img{ width:72px; height:72px; border-radius:17px; }
+h1{ font-size:22px; margin:14px 0 4px; letter-spacing:-.01em; }
+p{ margin:0 0 18px; color:var(--mute); }
+input[type=text]{ width:100%; font:600 17px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing:.06em; text-align:center; text-transform:uppercase; color:var(--ink); background:var(--fill); border:1px solid transparent; border-radius:10px; padding:13px 12px; outline:none; }
+input[type=text]:focus{ border-color:var(--accent); background:var(--surface); }
+details{ margin-top:4px; text-align:center; } summary{ cursor:pointer; color:var(--mute); font-size:13.5px; margin-bottom:10px; }
+form.over{ outline:2px dashed var(--accent); outline-offset:-10px; }
+label.rem{ display:flex; gap:8px; align-items:center; justify-content:center; margin:12px 0 16px; color:var(--mute); font-size:13.5px; }
+button{ width:100%; font:inherit; font-weight:600; border:0; border-radius:10px; padding:12px; background:var(--accent); color:#fff; cursor:pointer; }
+button:disabled{ opacity:.6; cursor:default; }
+.err{ color:var(--bad); min-height:1.3em; margin:12px 0 0; font-size:13.5px; }
+.foot{ margin-top:14px; font-size:12.5px; color:var(--mute); }
+.foot a{ color:inherit; }
+</style>
+</head>
+<body>
+<form class="card" id="f" autocomplete="off">
+  <img src="icon.png" alt="">
+  <h1>FitFlat</h1>
+  <p id="lead">Open your FitFlat licence file, or drop it here.</p>
+  <button type="button" id="lic">Open licence file…</button><input type="file" id="licFile" accept=".fitflat-licence,.json" hidden>
+  <label class="rem"><input type="checkbox" id="rem" checked> <span id="remT">Remember on this computer</span></label>
+  <details id="keyBox"><summary id="keyT">I have an access key</summary>
+    <input type="text" id="key" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" spellcheck="false" autocapitalize="characters" aria-label="Access key">
+    <button id="go" style="margin-top:10px">Open FitFlat</button></details>
+  <div class="err" id="err" role="alert"></div>
+  <div class="foot"><span id="ask">No licence? Ask your FitFlat contact.</span> · <a href="manual/">Manual</a></div>
+</form>
+<script>
+'use strict';
+(() => {
+  const de = (navigator.language || '').toLowerCase().startsWith('de');
+  if (de) {
+    document.documentElement.lang = 'de';
+    document.getElementById('lead').textContent = 'Öffne deine FitFlat-Lizenzdatei oder lege sie hier ab.';
+    document.getElementById('lic').textContent = 'Lizenzdatei öffnen …';
+    document.getElementById('keyT').textContent = 'Ich habe einen Zugangsschlüssel';
+    document.getElementById('remT').textContent = 'Auf diesem Computer merken';
+    document.getElementById('go').textContent = 'FitFlat öffnen';
+    document.getElementById('ask').textContent = 'Keine Lizenz? Frag deinen FitFlat-Kontakt.';
+    document.querySelector('.foot a').textContent = 'Handbuch'; document.querySelector('.foot a').href = 'manual/de.html';
+  }
+  const T = (en, d) => (de ? d : en);
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  const unb64 = s => { const r = atob(s), o = new Uint8Array(r.length); for (let i = 0; i < r.length; i++) o[i] = r.charCodeAt(i); return o; };
+  const b64 = b => { let s = ''; for (const x of new Uint8Array(b)) s += String.fromCharCode(x); return btoa(s); };
+  const norm = k => k.toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
+  const STORE = 'fitflat-web-access';
+  const $ = id => document.getElementById(id);
+  let access = null;
+  const getAccess = async () => access || (access = await (await fetch('access.json', { cache: 'no-store' })).json());
+
+  async function unlock(id, dkRaw) {
+    const a = await getAccess(), w = a.users[id];
+    if (!w) throw new Error('revoked');
+    const dk = await crypto.subtle.importKey('raw', dkRaw, 'AES-GCM', false, ['decrypt']);
+    let k;
+    try { k = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(w.iv) }, dk, unb64(w.key)); } catch (e) { throw new Error('wrong'); }
+    const appKey = await crypto.subtle.importKey('raw', k, 'AES-GCM', false, ['decrypt']);
+    const data = new Uint8Array(await (await fetch(a.app + '?v=' + a.build, { cache: 'force-cache' })).arrayBuffer());
+    const html = dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(a.iv) }, appKey, data));
+    document.open(); document.write(html); document.close();
+  }
+  async function derive(key, w) {
+    const base = await crypto.subtle.importKey('raw', enc.encode(key), 'PBKDF2', false, ['deriveBits']);
+    return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: unb64(w.salt), iterations: w.iter }, base, 256));
+  }
+  // the licence file opens the website: its signature gives the key (the same as the Licence Maker derives)
+  async function withLicence(file) {
+    const err = $('err'); err.textContent = '';
+    let id, dk;
+    try {
+      const f = JSON.parse(await file.text()), p = JSON.parse(dec.decode(unb64(f.payload.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((f.payload.length + 3) % 4))));
+      const sig = unb64(f.signature.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((f.signature.length + 3) % 4));
+      id = p.id; dk = new Uint8Array(await crypto.subtle.digest('SHA-256', new Uint8Array([...enc.encode('fitflat-web:'), ...sig])));
+    } catch (x) { err.textContent = T('This is not a FitFlat licence file.', 'Das ist keine FitFlat-Lizenzdatei.'); return; }
+    $('lic').disabled = true; $('lic').textContent = T('Opening…', 'Wird geöffnet …');
+    try {
+      const a = await getAccess(); if (!a.users[id]) throw new Error('revoked');
+      if ($('rem').checked) { try { localStorage.setItem(STORE, JSON.stringify({ id, dk: b64(dk) })); } catch (x) {} }
+      await unlock(id, dk);
+    } catch (x) {
+      $('lic').disabled = false; $('lic').textContent = T('Open licence file…', 'Lizenzdatei öffnen …');
+      err.textContent = x.message === 'revoked' || x.message === 'wrong' ? T('This licence does not open the website (it may have ended). Ask your FitFlat contact.', 'Diese Lizenz öffnet die Website nicht (vielleicht ist sie abgelaufen). Frag deinen FitFlat-Kontakt.') : T('FitFlat could not be loaded: ', 'FitFlat konnte nicht geladen werden: ') + x.message;
+    }
+  }
+  $('lic').onclick = () => $('licFile').click();
+  $('licFile').onchange = e => e.target.files[0] && withLicence(e.target.files[0]);
+  $('f').addEventListener('dragover', e => { e.preventDefault(); $('f').classList.add('over'); });
+  $('f').addEventListener('dragleave', () => $('f').classList.remove('over'));
+  $('f').addEventListener('drop', e => { e.preventDefault(); $('f').classList.remove('over'); const file = e.dataTransfer.files[0]; if (file) withLicence(file); });
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault();
+    const key = norm($('key').value), id = key.slice(0, 4), err = $('err');
+    err.textContent = '';
+    if (key.length !== 20) { err.textContent = T('An access key has 20 letters and digits.', 'Ein Zugangsschlüssel hat 20 Buchstaben und Ziffern.'); return; }
+    $('go').disabled = true; $('go').textContent = T('Opening…', 'Wird geöffnet …');
+    try {
+      const a = await getAccess(), w = a.users[id];
+      if (!w) throw new Error('wrong');
+      const dk = await derive(key, w);
+      if ($('rem').checked) { try { localStorage.setItem(STORE, JSON.stringify({ id, dk: b64(dk) })); } catch (x) {} }
+      await unlock(id, dk);
+    } catch (x) {
+      $('go').disabled = false; $('go').textContent = T('Open FitFlat', 'FitFlat öffnen');
+      err.textContent = x.message === 'wrong' || x.message === 'revoked' ? T('This key does not open FitFlat.', 'Dieser Schlüssel öffnet FitFlat nicht.') : T('FitFlat could not be loaded: ', 'FitFlat konnte nicht geladen werden: ') + x.message;
+    }
+  });
+  // remembered on this computer: open straight away
+  (async () => {
+    let s = null; try { s = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) {}
+    if (!s) return;
+    document.body.style.visibility = 'hidden';
+    try { await unlock(s.id, unb64(s.dk)); }
+    catch (e) { try { localStorage.removeItem(STORE); } catch (x) {} document.body.style.visibility = ''; $('err').textContent = e.message === 'revoked' || e.message === 'wrong' ? T('Your access has changed. Open your licence file again.', 'Dein Zugang hat sich geändert. Öffne deine Lizenzdatei erneut.') : ''; }
+  })();
+})();
+</script>
+</body>
+</html>
