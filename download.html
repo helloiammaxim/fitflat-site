@@ -32,12 +32,12 @@ a.alt{ display:inline-block; margin-left:10px; font-size:14px; color:var(--mute)
     <p><b>Windows:</b> <span id="instW">if "Windows protected your PC" appears, click <b>More info</b>, then <b>Run anyway</b>.</span></p>
     <p><b>Mac:</b> <span id="instM">open the .dmg and drag FitFlat to Applications. When macOS says it can't check FitFlat, click Done, open System Settings → Privacy &amp; Security, scroll down and click <b>Open Anyway</b>.</span></p>
   </div>
-  <p class="note" id="upd">Updates: FitFlat tells you when a new version is out and installs it only when you say so. If you switched online checks off, download the newest version here and install it over the old one; your projects and licence stay. <a href="https://github.com/helloiammaxim/fitflat-site/releases" id="all">All versions and what changed</a> · <a href="privacy.html" id="privL">Privacy</a></p>
+  <p class="note" id="upd">Updates: FitFlat tells you when a new version is out and installs it only when you say so. If you switched online checks off, download the newest version here and install it over the old one; your projects and licence stay. <a href="https://github.com/helloiammaxim/fitflat-site/releases" id="all">All versions and what changed</a> · <a href="privacy.html" id="privL">Privacy</a> · <a href="impressum.html" id="impL">Legal notice</a></p>
 </main>
 <script>
 (() => { if (!(navigator.language || '').toLowerCase().startsWith('de')) return; document.documentElement.lang = 'de';
   const t = { openWeb: 'FitFlat öffnen', buyL: 'Lizenz kaufen', manL: 'Handbuch', h: 'FitFlat herunterladen', lead: 'Kostenlos laden und ausprobieren: ohne Lizenz funktioniert alles außer dem Export. Eine 14-tägige Testphase schaltet den Export frei.',
-    macP: 'Apple Silicon und Intel, ab macOS 11.', mac: 'Für Mac laden', winP: 'Windows 10 und 11 (64 Bit).', win: 'Für Windows laden', msi: '.msi für die IT', all: 'Alle Versionen und Änderungen', privL: 'Datenschutz' };
+    macP: 'Apple Silicon und Intel, ab macOS 11.', mac: 'Für Mac laden', winP: 'Windows 10 und 11 (64 Bit).', win: 'Für Windows laden', msi: '.msi für die IT', all: 'Alle Versionen und Änderungen', privL: 'Datenschutz', impL: 'Impressum' };
   for (const [id, v] of Object.entries(t)) { const el = document.getElementById(id); if (el) el.textContent = v; }
   const h = (id, v) => { document.getElementById(id).innerHTML = v; };
   h('instH', 'Installieren: nur beim ersten Mal'); h('instP', 'FitFlat ist noch nicht mit einem kostenpflichtigen Herausgeber-Zertifikat signiert, deshalb fragen Windows und macOS einmal nach, ob du ihm vertraust.');

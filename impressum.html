@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal notice · FitFlat</title><link rel="icon" href="icon.png">
+<style>
+:root{ --bg:#EEF0F4; --surface:#fff; --ink:#1D2129; --mute:#6B7280; --accent:#0A6CFF; color-scheme:light dark; }
+@media (prefers-color-scheme: dark){ :root{ --bg:#16181C; --surface:#1F2228; --ink:#E8EAEE; --mute:#9AA1AC; --accent:#3D8BFF; } }
+*{ box-sizing:border-box; } body{ margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif; }
+main{ max-width:680px; margin:0 auto; padding:48px 24px 80px; } .top{ display:flex; gap:12px; align-items:center; } .top img{ width:44px; height:44px; border-radius:11px; } .top b{ font-size:20px; flex:1; } .top a{ color:var(--mute); font-size:14px; margin-left:14px; }
+h1{ font-size:30px; letter-spacing:-.02em; margin:32px 0 18px; } .card{ background:var(--surface); border-radius:18px; padding:22px 24px; box-shadow:0 10px 40px rgba(0,0,0,.06); }
+h2{ font-size:15px; margin:18px 0 4px; } h2:first-child{ margin-top:0; } p{ margin:0; } a{ color:var(--accent); }
+</style>
+<script src="contact.js"></script>
+</head>
+<body><main>
+  <div class="top"><img src="icon.png" alt=""><b>FitFlat</b><a href="./" id="home">fitflat.app</a><a href="privacy.html" id="privL">Privacy</a></div>
+  <h1 id="h">Legal notice</h1>
+  <div class="card" id="c"></div>
+</main>
+<script>
+(() => { const de = (navigator.language || '').toLowerCase().startsWith('de'), c = window.FF_CONTACT || {}, esc = s => String(s || '').replace(/[&<>"]/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]));
+  if (de) { document.documentElement.lang = 'de'; document.title = 'Impressum · FitFlat'; document.getElementById('h').textContent = 'Impressum'; document.getElementById('privL').textContent = 'Datenschutz'; }
+  const addr = (c.address || '').split(', ').map(esc).join('<br>');
+  document.getElementById('c').innerHTML = `<h2>${de ? 'Angaben gemäß § 5 DDG' : 'Information under § 5 DDG (German Digital Services Act)'}</h2><p>${esc(c.name)}<br>FitFlat<br>${addr}</p>
+    <h2>${de ? 'Kontakt' : 'Contact'}</h2><p>${de ? 'E-Mail' : 'Email'}: <a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br><a href="request.html">${de ? 'Anfrage senden' : 'Send a request'}</a></p>
+    <h2>${de ? 'Umsatzsteuer' : 'VAT'}</h2><p>${de ? 'Kleinunternehmer gemäß § 19 UStG; es wird keine Umsatzsteuer ausgewiesen.' : 'Small business under § 19 UStG (German VAT Act); no VAT is charged.'}</p>
+    <h2>${de ? 'Verbraucherstreitbeilegung' : 'Consumer dispute resolution'}</h2><p>${de ? 'Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.' : 'We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.'}</p>`; })();
+</script>
+</body></html>

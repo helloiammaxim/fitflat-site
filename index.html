@@ -48,7 +48,7 @@ button:disabled{ opacity:.6; cursor:default; }
     <input type="text" id="key" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" spellcheck="false" autocapitalize="characters" aria-label="Access key">
     <button id="go" style="margin-top:10px">Open FitFlat</button></details>
   <div class="err" id="err" role="alert"></div>
-  <div class="foot"><span id="ask">No licence? Ask your FitFlat contact.</span> · <a href="manual/">Manual</a> · <a href="privacy.html" id="privL">Privacy</a></div>
+  <div class="foot"><span id="ask">No licence? Ask your FitFlat contact.</span> · <a href="manual/">Manual</a> · <a href="privacy.html" id="privL">Privacy</a> · <a href="impressum.html" id="impL">Legal notice</a></div>
 </form>
 <div class="dl">
   <b id="dlT">FitFlat for your desktop</b>
@@ -68,7 +68,7 @@ button:disabled{ opacity:.6; cursor:default; }
     document.getElementById('go').textContent = 'FitFlat öffnen';
     document.getElementById('ask').textContent = 'Keine Lizenz? Frag deinen FitFlat-Kontakt.';
     document.querySelector('.foot a').textContent = 'Handbuch'; document.querySelector('.foot a').href = 'manual/de.html';
-    document.getElementById('privL').textContent = 'Datenschutz'; document.getElementById('dlT').textContent = 'FitFlat für deinen Rechner';
+    document.getElementById('privL').textContent = 'Datenschutz'; document.getElementById('impL').textContent = 'Impressum'; document.getElementById('dlT').textContent = 'FitFlat für deinen Rechner';
     document.getElementById('dlP').textContent = 'Kostenlos laden und ausprobieren: ohne Lizenz funktioniert alles außer dem Export.';
     document.getElementById('dlB').textContent = 'Für Mac oder Windows laden'; document.getElementById('dlBuy').textContent = 'Lizenz kaufen';
   }
