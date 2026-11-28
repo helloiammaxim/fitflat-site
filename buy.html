@@ -4,25 +4,114 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buy FitFlat</title><link rel="icon" href="icon.png">
 <style>
-:root{ --bg:#EEF0F4; --surface:#fff; --ink:#1D2129; --mute:#6B7280; --accent:#0A6CFF; color-scheme:light dark; }
-@media (prefers-color-scheme: dark){ :root{ --bg:#16181C; --surface:#1F2228; --ink:#E8EAEE; --mute:#9AA1AC; --accent:#3D8BFF; } }
-*{ box-sizing:border-box; } body{ margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif; }
+:root{ --bg:#EEF0F4; --surface:#fff; --ink:#1D2129; --mute:#6B7280; --fill:#EEF0F3; --line:#DDE1E7; --accent:#0A6CFF; --bad:#D93F3F; color-scheme:light dark; }
+@media (prefers-color-scheme: dark){ :root{ --bg:#16181C; --surface:#1F2228; --ink:#E8EAEE; --mute:#9AA1AC; --fill:#2A2E35; --line:#343941; --accent:#3D8BFF; } }
+*{ box-sizing:border-box; } body{ margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif; }
 main{ max-width:720px; margin:0 auto; padding:48px 24px 80px; } .top{ display:flex; gap:12px; align-items:center; } .top img{ width:44px; height:44px; border-radius:11px; } .top b{ font-size:20px; flex:1; } .top a{ color:var(--mute); font-size:14px; margin-left:14px; }
-h1{ font-size:32px; letter-spacing:-.02em; margin:36px 0 8px; } .card{ background:var(--surface); border-radius:18px; padding:22px 24px; box-shadow:0 10px 40px rgba(0,0,0,.06); margin-top:18px; }
-.card h2{ margin:0 0 6px; font-size:18px; } .card p{ margin:0; color:var(--mute); } a.btn{ display:inline-block; text-decoration:none; font-weight:600; border-radius:10px; padding:11px 16px; background:var(--accent); color:#fff; margin-top:14px; }
+h1{ font-size:32px; letter-spacing:-.02em; margin:36px 0 6px; } .sub{ color:var(--mute); margin:0 0 22px; }
+form{ background:var(--surface); border-radius:18px; padding:24px; box-shadow:0 10px 40px rgba(0,0,0,.06); display:grid; gap:16px; }
+.step{ font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); margin:4px 0 -6px; }
+.kinds{ display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media (max-width:560px){ .kinds, .two{ grid-template-columns:1fr !important; } }
+.kind{ position:relative; display:block; color:var(--ink); border:1.5px solid var(--line); border-radius:14px; padding:16px 16px 14px; cursor:pointer; transition:border-color .15s, background .15s; }
+.kind:hover{ border-color:color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.kind input{ position:absolute; opacity:0; pointer-events:none; }
+.kind:has(input:checked){ border-color:var(--accent); background:color-mix(in srgb, var(--accent) 7%, transparent); }
+.kind:has(input:focus-visible){ outline:2px solid var(--accent); outline-offset:2px; }
+.kind b{ display:block; font-size:16px; margin-bottom:4px; } .kind span{ display:block; color:var(--mute); font-size:13.5px; }
+.kind i{ position:absolute; top:14px; right:14px; width:18px; height:18px; border-radius:50%; border:1.5px solid var(--line); }
+.kind:has(input:checked) i{ border:5px solid var(--accent); }
+.count{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.stepper{ display:inline-flex; align-items:center; background:var(--fill); border-radius:11px; }
+.stepper button{ width:40px; height:40px; border:0; background:none; color:var(--ink); font-size:20px; cursor:pointer; border-radius:11px; padding:0; }
+.stepper button:hover{ background:color-mix(in srgb, var(--ink) 8%, transparent); } .stepper button:active{ transform:scale(.94); }
+.stepper input{ width:64px; text-align:center; background:none; border:0; font-size:17px; font-weight:600; padding:0; -moz-appearance:textfield; } .stepper input::-webkit-inner-spin-button{ display:none; }
+.count .what{ font-weight:600; } .count .hint{ color:var(--mute); font-size:13px; flex-basis:100%; margin:-4px 0 0; }
+label{ display:flex; flex-direction:column; gap:5px; font-size:13px; color:var(--mute); } .two{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+input, textarea{ font:inherit; color:var(--ink); background:var(--fill); border:1px solid transparent; border-radius:9px; padding:9px 11px; outline:none; } input:focus, textarea:focus{ border-color:var(--accent); }
+textarea{ min-height:84px; resize:vertical; } textarea.codes{ font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:13px; min-height:64px; }
+.sum{ background:var(--fill); border-radius:12px; padding:12px 14px; font-size:14px; } .sum b{ font-weight:600; }
+button.send{ font:inherit; font-weight:600; border:0; border-radius:10px; padding:12px 18px; background:var(--accent); color:#fff; cursor:pointer; justify-self:start; } button.send:hover{ filter:brightness(.95); } button.send:active{ transform:translateY(1px); } button.send:disabled{ opacity:.6; }
+.note{ font-size:13px; color:var(--mute); margin:0; } .note a{ color:inherit; } .err{ color:var(--bad); font-size:14px; margin:0; } .err:empty{ display:none; }
+.done{ background:var(--surface); border-radius:18px; padding:28px 22px; text-align:center; } .done b{ display:block; font-size:18px; margin-bottom:6px; }
+.hp{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
 </style>
 <script src="contact.js"></script>
 </head>
 <body><main>
-  <div class="top"><img src="icon.png" alt=""><b>FitFlat</b><a href="download.html">Download</a><a href="privacy.html">Privacy</a><a href="impressum.html">Legal notice</a></div>
-  <h1>Buy a FitFlat licence</h1>
-  <p>Buy once and use it; a year of updates is included.</p>
-  <div class="card"><h2>Per computer</h2><p>For the computers you name. Open FitFlat, copy the <b>machine code</b> from the activation screen and send it with your order.</p></div>
-  <div class="card"><h2>Seats for the office</h2><p>A number of seats shared on your office network: one computer shares them, the others take one while FitFlat is open. Send the machine code of the computer that will share them.</p></div>
-  <div class="card"><h2>Ask for an offer</h2><p id="who"></p><a class="btn" id="mail" href="request.html?topic=licence">Send a request</a></div>
+  <div class="top"><img src="icon.png" alt=""><b>FitFlat</b><a href="download.html" id="dlL">Download</a><a href="privacy.html" id="privL">Privacy</a><a href="impressum.html" id="impL">Legal notice</a></div>
+  <h1 id="h">Buy a FitFlat licence</h1>
+  <p class="sub" id="lead">Choose the licence and how many you need. We send you an offer and the invoice by email; after payment you get your licence file. Buy once and keep using it; a year of updates is included.</p>
+  <form id="f" novalidate>
+    <div class="step" id="s1">1 · Licence</div>
+    <div class="kinds" role="radiogroup">
+      <label class="kind"><input type="radio" name="kind" value="machine" checked><i></i><b id="kmT">Per computer</b><span id="kmD">For the computers you name. Each one needs its machine code (FitFlat shows it on the activation screen).</span></label>
+      <label class="kind"><input type="radio" name="kind" value="floating"><i></i><b id="kfT">Seats for the office</b><span id="kfD">Seats shared on your office network: one computer shares them, the others take a seat while FitFlat is open.</span></label>
+    </div>
+    <div class="step" id="s2">2 · How many</div>
+    <div class="count">
+      <div class="stepper"><button type="button" id="minus" aria-label="Fewer">−</button><input id="n" type="number" min="1" max="999" value="1" inputmode="numeric" aria-labelledby="what"><button type="button" id="plus" aria-label="More">+</button></div>
+      <span class="what" id="what">computer</span>
+      <p class="hint" id="hint"></p>
+    </div>
+    <label><span id="cL">Machine codes, one per line (optional, you can send them later)</span><textarea class="codes" id="codes" placeholder="1A2B-3C4D-5E6F-7A8B"></textarea></label>
+    <div class="step" id="s3">3 · Your details</div>
+    <div class="two"><label><span id="nL">Name</span><input id="name" autocomplete="name" maxlength="120"></label><label><span id="eL">Email (for the offer and the licence)</span><input id="email" type="email" autocomplete="email" maxlength="200" required></label></div>
+    <div class="two"><label><span id="coL">Company (optional)</span><input id="company" autocomplete="organization" maxlength="120"></label><label><span id="vL">VAT ID (optional, for companies)</span><input id="vat" maxlength="40"></label></div>
+    <label><span id="aL">Billing address</span><textarea id="addr" autocomplete="street-address" maxlength="400" style="min-height:64px"></textarea></label>
+    <label><span id="mL">Anything else (optional)</span><textarea id="msg" maxlength="3000" style="min-height:64px"></textarea></label>
+    <input id="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="sum" id="sum"></div>
+    <p class="note" id="pn">This is not yet a purchase: you get an offer first. We use these details only for your order. <a href="privacy.html">Privacy</a></p>
+    <p class="err" id="err" role="alert"></p>
+    <button class="send" id="send" type="submit">Request offer</button>
+  </form>
 </main>
 <script>
-(() => { const c = window.FF_CONTACT || {}; document.getElementById('who').textContent = [c.name, c.address].filter(Boolean).join(' · ');
-  document.getElementById('mail').href = 'request.html?topic=licence'; })();
+(() => {
+  const de = (navigator.language || '').toLowerCase().startsWith('de'), $ = id => document.getElementById(id), t0 = Date.now(), C = window.FF_CONTACT || {};
+  const T = de ? { h: 'FitFlat-Lizenz kaufen', lead: 'Wähle die Lizenz und wie viele du brauchst. Wir schicken dir ein Angebot und die Rechnung per E-Mail; nach der Zahlung bekommst du deine Lizenzdatei. Einmal kaufen und weiter nutzen; ein Jahr Updates ist inklusive.',
+      s1: '1 · Lizenz', s2: '2 · Wie viele', s3: '3 · Deine Angaben', kmT: 'Pro Computer', kmD: 'Für die Computer, die du nennst. Jeder braucht seinen Maschinencode (FitFlat zeigt ihn im Aktivierungsfenster).', kfT: 'Plätze fürs Büro', kfD: 'Plätze im Büronetz: ein Computer teilt sie, die anderen nehmen einen Platz, solange FitFlat offen ist.',
+      cLm: 'Maschinencodes, einer pro Zeile (optional, du kannst sie später schicken)', cLf: 'Maschinencode des Computers, der die Plätze teilt (optional, du kannst ihn später schicken)', nL: 'Name', eL: 'E-Mail (für Angebot und Lizenz)', coL: 'Firma (optional)', vL: 'USt-IdNr. (optional, für Firmen)', aL: 'Rechnungsadresse', mL: 'Sonst noch etwas (optional)',
+      pn: 'Das ist noch kein Kauf: du bekommst zuerst ein Angebot. Wir nutzen diese Angaben nur für deine Bestellung. <a href="privacy.html">Datenschutz</a>', send: 'Angebot anfordern', dlL: 'Download', privL: 'Datenschutz', impL: 'Impressum',
+      one: ['Computer', 'Computer'], seat: ['Platz', 'Plätze'], hm: 'Eine Lizenz für so viele Computer.', hf: 'So viele Leute können FitFlat gleichzeitig nutzen; installieren kannst du es auf beliebig vielen Computern im Büro.',
+      sumK: { machine: 'Lizenz pro Computer', floating: 'Bürolizenz' }, sumU: 'inkl. 1 Jahr Updates', email: 'Bitte gib deine E-Mail-Adresse an, damit wir dir das Angebot schicken können.', codes: 'Diese Maschinencodes sehen nicht richtig aus: ', more: 'Du hast mehr Maschinencodes als Computer angegeben.',
+      sending: 'Wird gesendet …', ok: 'Danke, deine Bestellung ist unterwegs.', okSub: 'Wir schicken das Angebot an {0}, meist innerhalb von zwei Werktagen.', num: 'Anfragenummer', fail: 'Der Bestelldienst ist gerade nicht erreichbar. Schreib uns bitte an ' }
+    : { one: ['computer', 'computers'], seat: ['seat', 'seats'], cLm: 'Machine codes, one per line (optional, you can send them later)', cLf: 'Machine code of the computer that shares the seats (optional, you can send it later)',
+      hm: 'One licence for this many computers.', hf: 'This many people can use FitFlat at the same time; install it on as many office computers as you like.',
+      sumK: { machine: 'Per-computer licence', floating: 'Office licence' }, sumU: 'incl. 1 year of updates', email: 'Please enter your email address, so we can send you the offer.', codes: 'These machine codes do not look right: ', more: 'You entered more machine codes than computers.',
+      sending: 'Sending…', ok: 'Thank you, your order is on its way.', okSub: 'We send the offer to {0}, usually within two working days.', num: 'Request number', fail: 'The order service cannot be reached right now. Please write to ' };
+  if (de) { document.documentElement.lang = 'de'; document.title = 'FitFlat kaufen'; for (const k of ['h', 'lead', 's1', 's2', 's3', 'kmT', 'kmD', 'kfT', 'kfD', 'nL', 'eL', 'coL', 'vL', 'aL', 'mL', 'send', 'dlL', 'privL', 'impL']) $(k).textContent = T[k]; $('pn').innerHTML = T.pn; }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const kind = () => document.querySelector('input[name=kind]:checked').value, n = () => Math.min(999, Math.max(1, Math.round(+$('n').value || 1)));
+  const codes = () => $('codes').value.split(/[\s,;]+/).map(c => c.trim().toUpperCase()).filter(Boolean).map(c => { const h = c.replace(/[^0-9A-F]/g, ''); return h.length === 16 ? h.match(/.{4}/g).join('-') : c; });
+  const unit = () => { const w = kind() === 'floating' ? T.seat : T.one; return w[n() === 1 ? 0 : 1]; };
+  function sync() {
+    const fl = kind() === 'floating'; $('what').textContent = unit(); $('hint').textContent = fl ? T.hf : T.hm; $('cL').textContent = fl ? T.cLf : T.cLm;
+    $('sum').innerHTML = `<b>${esc(T.sumK[kind()])}</b> · ${n()} ${esc(unit())} · ${esc(T.sumU)}`;
+  }
+  // from the app or a link: ?kind=floating&n=5&code=XXXX-XXXX-XXXX-XXXX
+  const q = new URLSearchParams(location.search);
+  if (q.get('kind') === 'floating') document.querySelector('input[value=floating]').checked = true;
+  if (+q.get('n') > 0) $('n').value = Math.min(999, Math.round(+q.get('n')));
+  if (q.get('code')) $('codes').value = q.get('code').slice(0, 40); $('codes').value = codes().join('\n');
+  $('f').addEventListener('input', () => { $('err').textContent = ''; });
+  document.querySelectorAll('input[name=kind]').forEach(r => r.addEventListener('change', sync));
+  $('minus').onclick = () => { $('n').value = Math.max(1, n() - 1); sync(); }; $('plus').onclick = () => { $('n').value = Math.min(999, n() + 1); sync(); };
+  $('n').addEventListener('input', sync); $('n').addEventListener('change', () => { $('n').value = n(); sync(); }); sync();
+  $('f').addEventListener('submit', async e => { e.preventDefault(); const email = $('email').value.trim(), err = $('err'); err.textContent = '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = T.email; $('email').focus(); return; }
+    const cs = codes(), bad = cs.filter(c => !/^[0-9A-F]{4}(-[0-9A-F]{4}){3}$/.test(c));
+    if (bad.length) { err.textContent = T.codes + bad.join(', '); $('codes').focus(); return; }
+    if (kind() === 'machine' && cs.length > n()) { err.textContent = T.more; $('codes').focus(); return; }
+    const order = { kind: kind(), count: n(), machines: cs, company: $('company').value.trim(), vat: $('vat').value.trim(), address: $('addr').value.trim() };
+    const summary = `${T.sumK[order.kind]}: ${order.count} ${unit()}`;
+    const message = [summary, order.company && (de ? 'Firma: ' : 'Company: ') + order.company, order.vat && (de ? 'USt-IdNr.: ' : 'VAT ID: ') + order.vat, order.address && (de ? 'Rechnungsadresse:\n' : 'Billing address:\n') + order.address, cs.length && (de ? 'Maschinencodes: ' : 'Machine codes: ') + cs.join(', '), $('msg').value.trim()].filter(Boolean).join('\n\n');
+    const b = $('send'), label = b.textContent; b.disabled = true; b.textContent = T.sending; let res = null;
+    try { const cfg = await (await fetch('support.json', { cache: 'no-store' })).json(); if (cfg.url) { const r = await fetch(cfg.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: 'licence', name: $('name').value.trim(), email, message, order, app: 'website', os: navigator.platform || '', lang: de ? 'de' : 'en', hp: $('hp').value, ms: Date.now() - t0 }) }); res = await r.json().catch(() => ({})); if (!r.ok && !res.error) res = null; } } catch (x) {}
+    b.disabled = false; b.textContent = label;
+    if (res && res.ok) { const d = document.createElement('div'); d.className = 'done'; d.innerHTML = `<b>${T.ok}</b>${esc(T.okSub.replace('{0}', email))}${res.id ? `<p class="note">${T.num} ${res.id}</p>` : ''}`; $('f').replaceWith(d); return; }
+    if (res && res.error) { err.textContent = res.error; return; }
+    err.innerHTML = esc(T.fail) + (C.email ? `<a href="mailto:${esc(C.email)}?subject=${encodeURIComponent('FitFlat: ' + summary)}&body=${encodeURIComponent(message)}">${esc(C.email)}</a>.` : '…'); });
+})();
 </script>
 </body></html>
