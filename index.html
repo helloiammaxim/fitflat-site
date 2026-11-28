@@ -11,7 +11,7 @@
 @media (prefers-color-scheme: dark){ :root{ --bg:#16181C; --surface:#1F2228; --ink:#E8EAEE; --mute:#9AA1AC; --fill:#2A2E35; --accent:#3D8BFF; } }
 *{ box-sizing:border-box; }
 html, body{ height:100%; margin:0; }
-body{ display:flex; align-items:center; justify-content:center; background:var(--bg); color:var(--ink); font:15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif; }
+body{ display:flex; flex-direction:column; gap:18px; align-items:center; justify-content:center; background:var(--bg); color:var(--ink); font:15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif; }
 .card{ width:min(400px, calc(100vw - 32px)); background:var(--surface); border-radius:20px; padding:34px 32px 26px; box-shadow:0 24px 70px rgba(0,0,0,.14); text-align:center; }
 .card img{ width:72px; height:72px; border-radius:17px; }
 h1{ font-size:22px; margin:14px 0 4px; letter-spacing:-.01em; }
@@ -24,6 +24,10 @@ label.rem{ display:flex; gap:8px; align-items:center; justify-content:center; ma
 button{ width:100%; font:inherit; font-weight:600; border:0; border-radius:10px; padding:12px; background:var(--accent); color:#fff; cursor:pointer; }
 button:disabled{ opacity:.6; cursor:default; }
 .err{ color:var(--bad); min-height:1.3em; margin:12px 0 0; font-size:13.5px; }
+.dl{ width:min(400px, calc(100vw - 32px)); text-align:center; color:var(--mute); font-size:14px; }
+.dl b{ color:var(--ink); } .dl p{ margin:4px 0 10px; }
+.dlb{ display:inline-block; text-decoration:none; font-weight:600; border-radius:10px; padding:9px 14px; background:var(--surface); color:var(--ink); box-shadow:0 6px 20px rgba(0,0,0,.08); }
+.dla{ color:var(--mute); margin-left:8px; }
 .foot{ margin-top:14px; font-size:12.5px; color:var(--mute); }
 .foot a{ color:inherit; }
 </style>
@@ -39,8 +43,13 @@ button:disabled{ opacity:.6; cursor:default; }
     <input type="text" id="key" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" spellcheck="false" autocapitalize="characters" aria-label="Access key">
     <button id="go" style="margin-top:10px">Open FitFlat</button></details>
   <div class="err" id="err" role="alert"></div>
-  <div class="foot"><span id="ask">No licence? Ask your FitFlat contact.</span> · <a href="manual/">Manual</a></div>
+  <div class="foot"><span id="ask">No licence? Ask your FitFlat contact.</span> · <a href="manual/">Manual</a> · <a href="privacy.html" id="privL">Privacy</a></div>
 </form>
+<div class="dl">
+  <b id="dlT">FitFlat for your desktop</b>
+  <p id="dlP">Free to download and try: everything works without a licence except exporting.</p>
+  <a href="download.html" class="dlb" id="dlB">Download for Mac or Windows</a> <a href="buy.html" class="dla" id="dlBuy">Buy a licence</a>
+</div>
 <script>
 'use strict';
 (() => {
@@ -54,6 +63,9 @@ button:disabled{ opacity:.6; cursor:default; }
     document.getElementById('go').textContent = 'FitFlat öffnen';
     document.getElementById('ask').textContent = 'Keine Lizenz? Frag deinen FitFlat-Kontakt.';
     document.querySelector('.foot a').textContent = 'Handbuch'; document.querySelector('.foot a').href = 'manual/de.html';
+    document.getElementById('privL').textContent = 'Datenschutz'; document.getElementById('dlT').textContent = 'FitFlat für deinen Rechner';
+    document.getElementById('dlP').textContent = 'Kostenlos laden und ausprobieren: ohne Lizenz funktioniert alles außer dem Export.';
+    document.getElementById('dlB').textContent = 'Für Mac oder Windows laden'; document.getElementById('dlBuy').textContent = 'Lizenz kaufen';
   }
   const T = (en, d) => (de ? d : en);
   const enc = new TextEncoder(), dec = new TextDecoder();
