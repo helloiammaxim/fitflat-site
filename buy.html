@@ -19,10 +19,10 @@ h1{ font-size:32px; letter-spacing:-.02em; margin:36px 0 8px; } .card{ backgroun
   <p>Buy once and use it; a year of updates is included.</p>
   <div class="card"><h2>Per computer</h2><p>For the computers you name. Open FitFlat, copy the <b>machine code</b> from the activation screen and send it with your order.</p></div>
   <div class="card"><h2>Seats for the office</h2><p>A number of seats shared on your office network: one computer shares them, the others take one while FitFlat is open. Send the machine code of the computer that will share them.</p></div>
-  <div class="card"><h2>Ask for an offer</h2><p id="who"></p><a class="btn" id="mail" href="#">Write to us</a></div>
+  <div class="card"><h2>Ask for an offer</h2><p id="who"></p><a class="btn" id="mail" href="request.html?topic=licence">Send a request</a></div>
 </main>
 <script>
 (() => { const c = window.FF_CONTACT || {}; document.getElementById('who').textContent = [c.name, c.address].filter(Boolean).join(' · ');
-  const m = document.getElementById('mail'); if (c.email) m.href = 'mailto:' + c.email + '?subject=' + encodeURIComponent('FitFlat licence'); else m.hidden = true; })();
+  document.getElementById('mail').href = 'request.html?topic=licence'; })();
 </script>
 </body></html>

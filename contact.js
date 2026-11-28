@@ -1,2 +1,2 @@
-// Who provides FitFlat: shown on the download, buy and privacy pages. Fill in before going live.
-window.FF_CONTACT = { name: 'Max Soldatkin', address: '', email: '' };
+// Who provides FitFlat: shown on the download, buy, request and privacy pages. Add the postal address before selling.
+window.FF_CONTACT = { name: 'Maksym Soldatkin', address: '', email: 'maxsoldatkin@gmail.com' };

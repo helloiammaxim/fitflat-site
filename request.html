@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send a request · FitFlat</title><link rel="icon" href="icon.png">
+<style>
+:root{ --bg:#EEF0F4; --surface:#fff; --ink:#1D2129; --mute:#6B7280; --fill:#EEF0F3; --accent:#0A6CFF; --bad:#D93F3F; color-scheme:light dark; }
+@media (prefers-color-scheme: dark){ :root{ --bg:#16181C; --surface:#1F2228; --ink:#E8EAEE; --mute:#9AA1AC; --fill:#2A2E35; --accent:#3D8BFF; } }
+*{ box-sizing:border-box; } body{ margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif; }
+main{ max-width:620px; margin:0 auto; padding:48px 24px 80px; } .top{ display:flex; gap:12px; align-items:center; } .top img{ width:44px; height:44px; border-radius:11px; } .top b{ font-size:20px; flex:1; } .top a{ color:var(--mute); font-size:14px; margin-left:14px; }
+h1{ font-size:30px; letter-spacing:-.02em; margin:32px 0 6px; } .sub{ color:var(--mute); margin:0 0 20px; }
+form{ background:var(--surface); border-radius:18px; padding:22px; box-shadow:0 10px 40px rgba(0,0,0,.06); display:grid; gap:12px; }
+label{ display:flex; flex-direction:column; gap:5px; font-size:13px; color:var(--mute); } .two{ display:grid; grid-template-columns:1fr 1.4fr; gap:12px; }
+input, select, textarea{ font:inherit; color:var(--ink); background:var(--fill); border:1px solid transparent; border-radius:9px; padding:9px 11px; outline:none; } input:focus, select:focus, textarea:focus{ border-color:var(--accent); }
+textarea{ min-height:140px; resize:vertical; } .chk{ flex-direction:row; align-items:center; gap:8px; }
+button{ font:inherit; font-weight:600; border:0; border-radius:10px; padding:11px 16px; background:var(--accent); color:#fff; cursor:pointer; justify-self:start; } button:hover{ filter:brightness(.95); } button:disabled{ opacity:.6; }
+.note{ font-size:13px; color:var(--mute); margin:0; } .note a{ color:inherit; } .err{ color:var(--bad); font-size:14px; margin:0; } .err:empty{ display:none; }
+.done{ background:var(--surface); border-radius:18px; padding:28px 22px; text-align:center; } .done b{ display:block; font-size:18px; margin-bottom:6px; }
+.hp{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+</style>
+<script src="contact.js"></script>
+</head>
+<body><main>
+  <div class="top"><img src="icon.png" alt=""><b>FitFlat</b><a href="download.html" id="dlL">Download</a><a href="privacy.html" id="privL">Privacy</a></div>
+  <h1 id="h">Send a request</h1>
+  <p class="sub" id="lead">A question, a problem, a licence or anything else: we answer by email.</p>
+  <form id="f" novalidate>
+    <label><span id="tL">Topic</span><select id="topic"><option value="question">Question</option><option value="licence">Licence or purchase</option><option value="problem">Something doesn't work</option><option value="idea">Idea or wish</option><option value="privacy">My data (privacy)</option></select></label>
+    <div class="two"><label><span id="nL">Name</span><input id="name" autocomplete="name" maxlength="120"></label><label><span id="eL">Email (for the answer)</span><input id="email" type="email" autocomplete="email" maxlength="200" required></label></div>
+    <label><span id="mL">Message</span><textarea id="msg" maxlength="5000" required></textarea></label>
+    <label><span id="lL">Licence number (optional)</span><input id="lic" maxlength="80"></label>
+    <input id="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="note" id="pn">We use these details only to answer you, and delete the request 12 months after it is closed. <a href="privacy.html">Privacy</a></p>
+    <p class="err" id="err" role="alert"></p>
+    <button id="send" type="submit">Send</button>
+  </form>
+</main>
+<script>
+(() => {
+  const de = (navigator.language || '').toLowerCase().startsWith('de'), $ = id => document.getElementById(id), t0 = Date.now(), C = window.FF_CONTACT || {};
+  const T = de ? { h: 'Anfrage senden', lead: 'Eine Frage, ein Problem, eine Lizenz oder etwas anderes: wir antworten per E-Mail.', tL: 'Thema', nL: 'Name', eL: 'E-Mail (für die Antwort)', mL: 'Nachricht', lL: 'Lizenznummer (optional)', send: 'Senden', dlL: 'Download', privL: 'Datenschutz',
+    pn: 'Wir nutzen diese Angaben nur, um dir zu antworten, und löschen die Anfrage 12 Monate nach ihrem Abschluss. <a href="privacy.html">Datenschutz</a>', topics: ['Frage', 'Lizenz oder Kauf', 'Etwas funktioniert nicht', 'Idee oder Wunsch', 'Meine Daten (Datenschutz)'],
+    email: 'Bitte gib deine E-Mail-Adresse an, damit wir antworten können.', msg: 'Bitte schreib ein paar Worte zu deiner Anfrage.', sending: 'Wird gesendet …', ok: 'Danke, deine Anfrage ist unterwegs.', okSub: 'Wir antworten an {0}, meist innerhalb von zwei Werktagen.', num: 'Anfragenummer', fail: 'Der Anfragedienst ist gerade nicht erreichbar. Schreib uns bitte an ' }
+    : { email: 'Please enter your email address, so we can answer.', msg: 'Please write a few words about your request.', sending: 'Sending…', ok: 'Thank you, your request is on its way.', okSub: 'We answer at {0}, usually within two working days.', num: 'Request number', fail: 'The request service cannot be reached right now. Please write to ' };
+  if (de) { document.documentElement.lang = 'de'; for (const k of ['h', 'lead', 'tL', 'nL', 'eL', 'mL', 'lL', 'send', 'dlL', 'privL']) $(k).textContent = T[k]; $('pn').innerHTML = T.pn; [...$('topic').options].forEach((o, i) => o.textContent = T.topics[i]); }
+  const q = new URLSearchParams(location.search); if (q.get('topic')) $('topic').value = q.get('topic');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  $('f').addEventListener('submit', async e => { e.preventDefault(); const email = $('email').value.trim(), msg = $('msg').value.trim(), err = $('err'); err.textContent = '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = T.email; $('email').focus(); return; }
+    if (msg.length < 10) { err.textContent = T.msg; $('msg').focus(); return; }
+    const b = $('send'), label = b.textContent; b.disabled = true; b.textContent = T.sending; let res = null;
+    try { const cfg = await (await fetch('support.json', { cache: 'no-store' })).json(); if (cfg.url) { const r = await fetch(cfg.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: $('topic').value, name: $('name').value.trim(), email, message: msg, licence: $('lic').value.trim(), app: 'website', os: navigator.platform || '', lang: de ? 'de' : 'en', hp: $('hp').value, ms: Date.now() - t0 }) }); res = await r.json().catch(() => ({})); if (!r.ok && !res.error) res = null; } } catch (x) {}
+    b.disabled = false; b.textContent = label;
+    if (res && res.ok) { const d = document.createElement('div'); d.className = 'done'; d.innerHTML = `<b>${T.ok}</b>${esc(T.okSub.replace('{0}', email))}${res.id ? `<p class="note">${T.num} ${res.id}</p>` : ''}`; $('f').replaceWith(d); return; }
+    if (res && res.error) { err.textContent = res.error; return; }
+    err.innerHTML = esc(T.fail) + (C.email ? `<a href="mailto:${esc(C.email)}?subject=${encodeURIComponent('FitFlat')}&body=${encodeURIComponent(msg)}">${esc(C.email)}</a>.` : '…'); });
+})();
+</script>
+</body></html>
