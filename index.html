@@ -22,6 +22,11 @@ details{ margin-top:4px; text-align:center; } summary{ cursor:pointer; color:var
 form.over{ outline:2px dashed var(--accent); outline-offset:-10px; }
 label.rem{ display:flex; gap:8px; align-items:center; justify-content:center; margin:12px 0 16px; color:var(--mute); font-size:13.5px; }
 button{ width:100%; font:inherit; font-weight:600; border:0; border-radius:10px; padding:12px; background:var(--accent); color:#fff; cursor:pointer; }
+button{ transition:background-color .12s, box-shadow .12s, transform .06s, filter .12s; }
+button:hover:not(:disabled){ background:color-mix(in srgb, var(--accent) 86%, #000); }
+button:active:not(:disabled){ transform:scale(.98); filter:brightness(.92); }
+button:focus-visible{ outline:none; box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+.dlb{ transition:box-shadow .12s, transform .06s; } .dlb:hover{ box-shadow:0 8px 26px rgba(0,0,0,.14); } .dlb:active{ transform:scale(.98); }
 button:disabled{ opacity:.6; cursor:default; }
 .err{ color:var(--bad); min-height:1.3em; margin:12px 0 0; font-size:13.5px; }
 .dl{ width:min(400px, calc(100vw - 32px)); text-align:center; color:var(--mute); font-size:14px; }
