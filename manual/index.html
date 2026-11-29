@@ -142,7 +142,7 @@ pre{background:var(--fill);padding:12px 14px;border-radius:10px;overflow:auto}ta
 <p><strong>New</strong> starts over with the start frame.</p>
 <hr>
 <h2>3. Moving around the 3D view</h2>
-<p><strong>Navigation</strong> in Settings chooses how the mouse moves the view: <strong>FitFlat</strong> (below) or <strong>Blender</strong>: middle mouse turns, Shift + middle slides, Ctrl + middle (drag up and down) or scroll zooms, and Alt + left drag stands in for a missing middle button. Numpad 1 / 3 / 7 / 5, Home and Numpad . (zoom to the selection) work as in Blender. <strong>Trackpad</strong> (on by default): on a trackpad two fingers turn the view, Shift + two fingers slide it, a pinch zooms. A mouse wheel still zooms: FitFlat tells a trackpad from a mouse wheel by itself, so the switch is only for turning the gestures off (then two fingers zoom too). <strong>Gizmo</strong> (Ctrl + `) shows or hides the move, turn and size handles on the selected decal.</p>
+<p><strong>Navigation</strong> in Settings chooses how the mouse moves the view: <strong>FitFlat</strong> (below) or <strong>Blender</strong>: middle mouse turns, Shift + middle slides, Ctrl + middle (drag up and down) or scroll zooms, and Alt + left drag stands in for a missing middle button. Numpad 1 / 3 / 7 / 5, Home and Numpad . (zoom to the selection) work as in Blender. <strong>Trackpad</strong> (on by default): on a trackpad two fingers turn the view, Shift + two fingers slide it, a pinch zooms. A mouse wheel still zooms: FitFlat tells a trackpad from a mouse wheel by itself, so the switch is only for turning the gestures off (then two fingers zoom too). <strong>Ctrl + `</strong> hides the move, turn and size handles (the gizmo) on the selected decal for the moment; press it again, or reload, to bring them back.</p>
 <ul>
 <li><strong>Turn:</strong> drag the background, or hold Alt or Space and drag (also over the model).</li>
 <li><strong>Pan:</strong> right-drag.</li>
@@ -199,7 +199,7 @@ pre{background:var(--fill);padding:12px 14px;border-radius:10px;overflow:auto}ta
 <li><strong>Ctrl-click</strong> on the line or the model adds a point; <strong>Alt-click</strong> a point deletes it.</li>
 <li>Drop a point onto its neighbour to merge them, or select several and press <strong>M</strong> (<em>Merge</em>).</li>
 <li><strong>Delete</strong> removes the selected points.</li>
-<li><strong>Split:</strong> two points selected — split the outline between them; one point — open the outline there.</li>
+<li><strong>Split:</strong> with two points of a closed outline selected — split it into two pieces between them.</li>
 </ul>
 <h3>Point types</h3>
 <ul>
@@ -313,6 +313,7 @@ pre{background:var(--fill);padding:12px 14px;border-radius:10px;overflow:auto}ta
 <li><p>a purple <strong>folds</strong> badge — the flat piece is bigger than the frame somewhere: the film has too much material there and may fold or wrinkle.</p>
 </li>
 </ul>
+<p>Both numbers are the <strong>worst spot</strong> of the piece, not an average over it (hover the badge to see the average). <strong>Click a badge</strong> to fly the view to that spot; a ring marks it for a moment.</p>
 <p><strong>Stretch</strong> in the view bar colours each decal on the model, and each piece on the sheet, in two scales: green → yellow → red where the film has to <strong>stretch</strong>, green → light blue → dark blue where it has too much material and may <strong>fold</strong>. Folds count from half the stretch limit, because film handles them worse. Folds belong to bulges: a V-notch or <strong>Pull film tight</strong> takes them out.</p>
 <p>Row buttons: <strong>Mirror</strong>, <strong>Apply</strong> (mirror), <strong>Invert</strong> (the film covers the area outside the outline instead of inside, e.g. around a tube end), <strong>Detach</strong> (make a hole a separate piece), <strong>Duplicate</strong>, <strong>🔒 Lock</strong>, <strong>Delete</strong>.</p>
 <p><strong>Duplicate</strong> (or <strong>Ctrl+D</strong>) copies the decal with its holes and mirror setting and puts the copy right next to it on the surface, on the same side of the mirror. The copy is selected, so you can drag it into place with the gizmo straight away. Duplicating again lines up further copies.</p>

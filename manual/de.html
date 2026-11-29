@@ -142,7 +142,7 @@ pre{background:var(--fill);padding:12px 14px;border-radius:10px;overflow:auto}ta
 <p><strong>Neu</strong> beginnt wieder mit dem Startrahmen.</p>
 <hr>
 <h2>3. In der 3D-Ansicht bewegen</h2>
-<p><strong>Navigation</strong> in den Einstellungen bestimmt, wie die Maus die Ansicht bewegt: <strong>FitFlat</strong> (unten) oder <strong>Blender</strong>: mittlere Maustaste dreht, Umschalt + Mitte verschiebt, Strg + Mitte (hoch und runter ziehen) oder Scrollen zoomt, und Alt + links ziehen ersetzt eine fehlende mittlere Taste. Ziffernblock 1 / 3 / 7 / 5, Pos1 und Ziffernblock , (auf die Auswahl zoomen) funktionieren wie in Blender. <strong>Trackpad</strong> (standardmäßig an): auf einem Trackpad drehen zwei Finger die Ansicht, Umschalt + zwei Finger verschieben sie, Spreizen zoomt. Ein Mausrad zoomt weiter: FitFlat unterscheidet Trackpad und Mausrad selbst, der Schalter ist also nur zum Ausschalten der Gesten da (dann zoomen auch zwei Finger). <strong>Gizmo</strong> (Strg + `) zeigt oder versteckt die Griffe zum Verschieben, Drehen und Skalieren am gewählten Dekor.</p>
+<p><strong>Navigation</strong> in den Einstellungen bestimmt, wie die Maus die Ansicht bewegt: <strong>FitFlat</strong> (unten) oder <strong>Blender</strong>: mittlere Maustaste dreht, Umschalt + Mitte verschiebt, Strg + Mitte (hoch und runter ziehen) oder Scrollen zoomt, und Alt + links ziehen ersetzt eine fehlende mittlere Taste. Ziffernblock 1 / 3 / 7 / 5, Pos1 und Ziffernblock , (auf die Auswahl zoomen) funktionieren wie in Blender. <strong>Trackpad</strong> (standardmäßig an): auf einem Trackpad drehen zwei Finger die Ansicht, Umschalt + zwei Finger verschieben sie, Spreizen zoomt. Ein Mausrad zoomt weiter: FitFlat unterscheidet Trackpad und Mausrad selbst, der Schalter ist also nur zum Ausschalten der Gesten da (dann zoomen auch zwei Finger). <strong>Strg + `</strong> versteckt die Griffe zum Verschieben, Drehen und Skalieren (den Gizmo) am gewählten Dekor vorübergehend; nochmal drücken oder neu laden bringt sie zurück.</p>
 <ul>
 <li><strong>Drehen:</strong> Hintergrund ziehen, oder Alt bzw. Leertaste halten und ziehen (auch über dem Modell).</li>
 <li><strong>Verschieben:</strong> mit rechts ziehen.</li>
@@ -199,7 +199,7 @@ pre{background:var(--fill);padding:12px 14px;border-radius:10px;overflow:auto}ta
 <li><strong>Strg-Klick</strong> auf die Linie oder das Modell fügt einen Punkt hinzu; <strong>Alt-Klick</strong> löscht einen Punkt.</li>
 <li>Einen Punkt auf seinen Nachbarn ziehen führt beide zusammen, oder mehrere auswählen und <strong>M</strong> drücken (<em>Zusammenführen</em>).</li>
 <li><strong>Löschen</strong> entfernt die ausgewählten Punkte.</li>
-<li><strong>Teilen:</strong> zwei Punkte ausgewählt — die Kontur zwischen ihnen teilen; ein Punkt — die Kontur dort öffnen.</li>
+<li><strong>Teilen:</strong> mit zwei ausgewählten Punkten einer geschlossenen Kontur — sie dazwischen in zwei Teile teilen.</li>
 </ul>
 <h3>Punkttypen</h3>
 <ul>
@@ -313,6 +313,7 @@ pre{background:var(--fill);padding:12px 14px;border-radius:10px;overflow:auto}ta
 <li><p>ein lila <strong>Falten</strong>-Etikett — das flache Teil ist irgendwo größer als der Rahmen: dort hat die Folie zu viel Material und kann Falten werfen.</p>
 </li>
 </ul>
+<p>Beide Zahlen sind die <strong>schlimmste Stelle</strong> des Teils, kein Durchschnitt (beim Darüberfahren zeigt das Etikett den Durchschnitt). <strong>Klick ein Etikett</strong> an, um die Ansicht zu dieser Stelle zu bringen; ein Ring markiert sie kurz.</p>
 <p><strong>Dehnung</strong> in der Ansichtsleiste färbt jedes Decal auf dem Modell und jedes Teil auf dem Bogen in zwei Skalen: grün → gelb → rot, wo sich die Folie <strong>dehnen</strong> muss, grün → hellblau → dunkelblau, wo sie zu viel Material hat und <strong>Falten</strong> werfen kann. Falten zählen ab der halben Dehnungsgrenze, weil Folie sie schlechter verträgt. Falten gehören zu Wölbungen: eine V-Kerbe oder <strong>Folie auf Spannung</strong> nimmt sie heraus.</p>
 <p>Schaltflächen in der Zeile: <strong>Spiegeln</strong>, <strong>Anwenden</strong> (Spiegelung), <strong>Umkehren</strong> (die Folie deckt die Fläche außerhalb der Kontur statt innerhalb, z. B. um ein Rohrende), <strong>Lösen</strong> (ein Loch zu einem eigenen Teil machen), <strong>Duplizieren</strong>, <strong>🔒 Sperren</strong>, <strong>Löschen</strong>.</p>
 <p><strong>Duplizieren</strong> (oder <strong>Strg+D</strong>) kopiert das Decal mit seinen Löchern und der Spiegel-Einstellung und legt die Kopie direkt daneben auf die Fläche, auf derselben Seite der Spiegelebene. Die Kopie ist ausgewählt, du kannst sie also gleich mit dem Gizmo an ihren Platz ziehen. Weiteres Duplizieren reiht weitere Kopien auf.</p>
