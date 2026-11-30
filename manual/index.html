@@ -48,7 +48,7 @@ pre{background:var(--fill);padding:12px 14px;border-radius:10px;overflow:auto}ta
 <li><strong>Top bar</strong> — the <strong>project name</strong>: click it for the project menu (<em>New project</em>, <em>Open a saved project…</em>, <em>Save</em>, <em>Save as a new project</em>, <em>Rename…</em>, <em>Open a project file (.json)…</em>, <em>Download the project file</em>, <em>Manage projects and templates…</em>); the model and its size show below it. On the right: <strong>Import</strong> (a 3D model or scan, SVG artwork as decals, or a reference photo), <strong>Frame builder</strong> (build a frame from geometry; off by default; switch it on in <strong>Settings › Frame builder</strong> when you have no model or scan of the frame), <strong>New</strong> (a new project: build a frame, import a 3D model, or start from a template you saved; if the open one has unsaved changes it asks first: <em>Save</em>, <em>Don&#39;t save</em> or <em>Cancel</em>), <strong>Open</strong> (your saved projects, Ctrl+O), <strong>Save</strong> (its arrow: <em>Save as a new project</em>, <em>Rename…</em>, <em>Download the project file</em>), <strong>Settings</strong> (language, appearance — same as your system, light or dark — panel layout, tips on or off, model units) and <strong>?</strong> (the <em>Walkthrough</em> again, or the <em>Manual</em>).</li>
 <li><strong>Tools panel</strong> (left) — <em>Draw</em>, <em>Edit</em>, <em>Cut</em>.</li>
 <li><strong>Tool options</strong> (top) — undo/redo and the options of the current tool, plus <em>Mirror</em>.</li>
-<li><strong>Hints</strong> — the tip at the bottom left tells you what the next click does, and the panels explain their settings. With <strong>Hints</strong> off in <strong>Settings</strong> (the default), the tip waits behind a small <strong>(i)</strong> at the bottom left of the view (click it to read), and a panel&#39;s explanation shows when you hover its heading (or the export buttons). The FitFlat logo opens fitflat.app. <strong>Help → Keyboard shortcuts</strong> lists every key.</li>
+<li><strong>Hints</strong> — the tip at the bottom left tells you what the next click does, and the panels explain their settings. With <strong>Hints</strong> off in <strong>Settings</strong> (the default), the tip at the bottom left is hidden, and a panel&#39;s explanation shows when you hover its heading (or the export buttons). The FitFlat logo opens fitflat.app. <strong>Help → Keyboard shortcuts</strong> lists every key.</li>
 <li><strong>Sidebar</strong> (right), with three tabs, so the 3D view stays clear:<ul>
 <li><strong>Decals</strong> — the decal list; in Edit mode also <strong>Selected decal</strong> (typed move, tube-end gaps, turn, size, offset, snapping, Save to library) and <strong>Points</strong> (point types and point tools, <em>Move along</em>, <em>Turn around</em>); and <strong>History</strong>.</li>
 <li><strong>View</strong> — <em>Look from</em>, <em>Turn</em>, <em>Ortho</em>, <em>Fit</em>, <em>Stretch</em>, frame opacity, <em>Grid</em>, <em>Reference image</em> and <em>Saved views</em>.</li>
@@ -68,6 +68,7 @@ pre{background:var(--fill);padding:12px 14px;border-radius:10px;overflow:auto}ta
 </ul>
 <p><strong>Turning the model.</strong> Besides <strong>Turn 90°</strong> (X, Y, Z), <strong>Upright</strong> and <strong>Auto-align</strong>, the <strong>Fine turn</strong> sliders turn the model by any angle about X, Y and Z, on top of the last of those. With <strong>Snap</strong> on, the sliders jump in steps (1°, 5°, 15° or 45°); typing a number always gives exactly that angle.</p>
 <p><strong>Make symmetric</strong> (appears after Auto-align): keeps one half of the scan, the non-drive or the drive side, and mirrors it to the other side, so both sides are exactly the same. Mirrored decals and their cut pieces then match exactly, and scan noise cannot make the two pieces differ. Parts that exist on one side only are copied from the kept half or disappear, so keep the side that is closest to what the film has to cover.</p>
+<p><strong>Smooth the surface</strong> (for scans): evens out scan noise, so lines follow the tube cleanly and the unwrap does not count noise as stretch. Size and shape stay; the surface moves by about 0.3 mm. <strong>Light smoothing</strong> is enough for most scans; <strong>Medium</strong> for rough ones. You can change it later under <strong>View › Surface</strong> (decals move onto the new surface), and <strong>As loaded</strong> brings the original surface back.</p>
 <p>The real frame model gives the most accurate production patterns.</p>
 <h3>Preparing the model (export settings)</h3>
 <p><strong>Position:</strong> the frame standing as it rides, front (head tube and fork) towards <strong>+X</strong>, drive side (chainring) towards <strong>−Y</strong>, centre plane of the frame at Y = 0. In Blender and Plasticity that is the bike seen from the side in the <em>Front</em> view. Facing another way still works; only the first view changes.</p>
@@ -250,7 +251,7 @@ pre{background:var(--fill);padding:12px 14px;border-radius:10px;overflow:auto}ta
 </ul>
 <hr>
 <h2>7. Mirror mode</h2>
-<p><strong>Mirror</strong> is on by default. Decals get a mirrored copy on the other side of the frame.</p>
+<p><strong>Mirror</strong> is on by default. Decals get a mirrored copy on the other side of the frame. Each decal keeps its own setting: <strong>Mirror</strong> (M) or the Mirror button in its row turns it on or off for the selected decal only. With nothing selected, Mirror sets whether new decals get a copy.</p>
 <ul>
 <li><strong>Plane</strong> chooses the mirror plane (auto, left | right, front | back, top | bottom).</li>
 <li>Points near the pink centre plane snap to it and join their mirror there. <strong>Snap</strong> sets the distance in mm.</li>
@@ -275,6 +276,15 @@ pre{background:var(--fill);padding:12px 14px;border-radius:10px;overflow:auto}ta
 <li>In mirror mode cuts are mirrored to the other side; a cut that starts or ends at the centre line continues across it.</li>
 <li><strong>Apply cut</strong> (Enter) applies it, <strong>Clear</strong> (Esc) removes the line, Backspace removes the last point of the cut line.</li>
 <li>Locked decals are not cut.</li>
+</ul>
+<h3>Bumps (cable stops and bosses)</h3>
+<p>Film can go over a cable stop or a small boss on a tube if it is cut to open over it. Choose <strong>Bumps</strong> and click on top of one:</p>
+<ul>
+<li>FitFlat finds the bump&#39;s size and <strong>fills it for the unwrap</strong>: the film&#39;s shape is worked out as if the tube ran smoothly underneath, so pieces round it (and holes or pills you draw round it) unwrap evenly. The model you see is filled there too; the 3D file itself is not changed.</li>
+<li><strong>Cuts</strong> sets how the film is cut to go over it: <strong>Star</strong> (slits from the middle, 6 by default; <strong>Slits</strong> sets how many), <strong>Cross</strong>, <strong>Slit</strong> (one line along the tube), <strong>Hole</strong> (a hole round the bump) or <strong>No cut</strong>. The cuts appear on the flat pieces and in the SVG and DXF, as part of every decal that covers the bump.</li>
+<li><strong>Ø</strong> is the width across the tube, <strong>L</strong> the length along it (for a long cable stop), <strong>Turn</strong> turns the outline and the slits. They change the filled area and the slit length.</li>
+<li>Click a marked bump to select it; <strong>Remove</strong> (Delete) brings the original surface back there. With no bump selected, <strong>Cuts</strong> sets what new bumps get.</li>
+<li>Bumps are saved with the project.</li>
 </ul>
 <hr>
 <h2>9. Combining decals</h2>
@@ -313,7 +323,7 @@ pre{background:var(--fill);padding:12px 14px;border-radius:10px;overflow:auto}ta
 <li><p>a purple <strong>folds</strong> badge — the flat piece is bigger than the frame somewhere: the film has too much material there and may fold or wrinkle.</p>
 </li>
 </ul>
-<p>Both numbers are the <strong>worst spot</strong> of the piece, not an average over it (hover the badge to see the average). <strong>Click a badge</strong> to fly the view to that spot; a ring marks it for a moment.</p>
+<p>Both numbers are the <strong>worst spot</strong> of the piece, not an average over it (hover the badge to see the average). <strong>Click a badge</strong> to fly the view to that spot; with <strong>Hints</strong> on, a ring marks it for a moment.</p>
 <p><strong>Stretch</strong> in the view bar colours each decal on the model, and each piece on the sheet, in two scales: green → yellow → red where the film has to <strong>stretch</strong>, green → light blue → dark blue where it has too much material and may <strong>fold</strong>. Folds count from half the stretch limit, because film handles them worse. Folds belong to bulges: a V-notch or <strong>Pull film tight</strong> takes them out.</p>
 <p>Row buttons: <strong>Mirror</strong>, <strong>Apply</strong> (mirror), <strong>Invert</strong> (the film covers the area outside the outline instead of inside, e.g. around a tube end), <strong>Detach</strong> (make a hole a separate piece), <strong>Duplicate</strong>, <strong>🔒 Lock</strong>, <strong>Delete</strong>.</p>
 <p><strong>Duplicate</strong> (or <strong>Ctrl+D</strong>) copies the decal with its holes and mirror setting and puts the copy right next to it on the surface, on the same side of the mirror. The copy is selected, so you can drag it into place with the gizmo straight away. Duplicating again lines up further copies.</p>
