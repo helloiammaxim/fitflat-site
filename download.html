@@ -22,28 +22,16 @@ a.alt{ display:inline-block; margin-left:10px; font-size:14px; color:var(--mute)
 <body><main>
   <div class="top"><img src="icon.png" alt=""><b>FitFlat</b><span></span><a href="./" id="openWeb">Open FitFlat</a><a href="buy.html" id="buyL">Buy a licence</a><a href="manual/" id="manL">Manual</a></div>
   <h1 id="h">Download FitFlat</h1>
-  <p class="sub" id="lead">Free to download and try: everything works without a licence except exporting. A 14-day trial unlocks exporting.</p>
-  <div class="cards">
-    <div class="card"><h2>macOS</h2><p id="macP">Apple silicon and Intel, macOS 11 or newer.</p><a class="btn" id="mac" href="https://github.com/helloiammaxim/fitflat-site/releases/latest/download/FitFlat_universal.dmg">Download for Mac</a></div>
-    <div class="card"><h2>Windows</h2><p id="winP">Windows 10 and 11 (64-bit).</p><a class="btn" id="win" href="https://github.com/helloiammaxim/fitflat-site/releases/latest/download/FitFlat_x64-setup.exe">Download for Windows</a><a class="alt" id="msi" href="https://github.com/helloiammaxim/fitflat-site/releases/latest/download/FitFlat_x64.msi">.msi for IT</a></div>
-  </div>
-  <div class="card warn"><h2 id="instH">Installing: the first time only</h2>
-    <p id="instP">FitFlat is not yet signed with a paid publisher certificate, so Windows and macOS ask once whether you trust it.</p>
-    <p><b>Windows:</b> <span id="instW">if "Windows protected your PC" appears, click <b>More info</b>, then <b>Run anyway</b>.</span></p>
-    <p><b>Mac:</b> <span id="instM">open the .dmg and drag FitFlat to Applications. When macOS says it can't check FitFlat, click Done, open System Settings → Privacy &amp; Security, scroll down and click <b>Open Anyway</b>.</span></p>
-  </div>
-  <p class="note" id="upd">Updates: FitFlat tells you when a new version is out and installs it only when you say so. If you switched online checks off, download the newest version here and install it over the old one; your projects and licence stay. <a href="https://github.com/helloiammaxim/fitflat-site/releases" id="all">All versions and what changed</a> · <a href="privacy.html" id="privL">Privacy</a> · <a href="impressum.html" id="impL">Legal notice</a></p>
+  <p class="sub" id="lead">FitFlat is used only with a licence. The desktop app for Mac and Windows comes with your licence: you get the download link and your licence file from us.</p>
+  <div class="card"><p id="howP">To get FitFlat, buy a licence or send us a request. Already have a licence and need the app again? Send a request with your licence number.</p>
+    <p style="margin-top:14px"><a class="btn" href="buy.html" id="buyB">Buy a licence</a> <a class="alt" href="request.html" id="reqB">Send a request</a></p></div>
+  <p class="note"><a href="terms/" id="termsL">Terms of use</a> · <a href="privacy.html" id="privL">Privacy</a> · <a href="impressum.html" id="impL">Legal notice</a></p>
 </main>
 <script>
 (() => { if (!(navigator.language || '').toLowerCase().startsWith('de')) return; document.documentElement.lang = 'de';
-  const t = { openWeb: 'FitFlat öffnen', buyL: 'Lizenz kaufen', manL: 'Handbuch', h: 'FitFlat herunterladen', lead: 'Kostenlos laden und ausprobieren: ohne Lizenz funktioniert alles außer dem Export. Eine 14-tägige Testphase schaltet den Export frei.',
-    macP: 'Apple Silicon und Intel, ab macOS 11.', mac: 'Für Mac laden', winP: 'Windows 10 und 11 (64 Bit).', win: 'Für Windows laden', msi: '.msi für die IT', all: 'Alle Versionen und Änderungen', privL: 'Datenschutz', impL: 'Impressum' };
+  const t = { openWeb: 'FitFlat öffnen', buyL: 'Lizenz kaufen', manL: 'Handbuch', h: 'FitFlat herunterladen', lead: 'FitFlat wird nur mit Lizenz genutzt. Die Desktop-App für Mac und Windows gibt es mit deiner Lizenz: Den Download-Link und deine Lizenzdatei bekommst du von uns.',
+    howP: 'Um FitFlat zu bekommen, kauf eine Lizenz oder schick uns eine Anfrage. Du hast schon eine Lizenz und brauchst die App noch einmal? Schick eine Anfrage mit deiner Lizenznummer.', buyB: 'Lizenz kaufen', reqB: 'Anfrage senden', termsL: 'Nutzungsbedingungen', privL: 'Datenschutz', impL: 'Impressum' };
   for (const [id, v] of Object.entries(t)) { const el = document.getElementById(id); if (el) el.textContent = v; }
-  const h = (id, v) => { document.getElementById(id).innerHTML = v; };
-  h('instH', 'Installieren: nur beim ersten Mal'); h('instP', 'FitFlat ist noch nicht mit einem kostenpflichtigen Herausgeber-Zertifikat signiert, deshalb fragen Windows und macOS einmal nach, ob du ihm vertraust.');
-  h('instW', 'Erscheint „Der Computer wurde durch Windows geschützt", klicke auf <b>Weitere Informationen</b> und dann auf <b>Trotzdem ausführen</b>.');
-  h('instM', 'Öffne die .dmg und zieh FitFlat in „Programme". Sagt macOS, es könne FitFlat nicht prüfen, klicke auf Fertig, öffne Systemeinstellungen → Datenschutz &amp; Sicherheit, scrolle nach unten und klicke auf <b>Dennoch öffnen</b>.');
-  document.getElementById('upd').firstChild.textContent = 'Updates: FitFlat sagt dir, wenn eine neue Version da ist, und installiert sie nur, wenn du es willst. Hast du die Online-Prüfung ausgeschaltet, lade die neueste Version hier und installiere sie über die alte; Projekte und Lizenz bleiben. ';
-  document.getElementById('manL').href = 'manual/de.html'; })();
+  document.getElementById('manL').href = 'manual/de.html'; document.getElementById('termsL').href = 'terms/de.html'; })();
 </script>
 </body></html>

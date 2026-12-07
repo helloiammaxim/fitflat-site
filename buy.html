@@ -38,7 +38,7 @@ button.send{ font:inherit; font-weight:600; border:0; border-radius:10px; paddin
 <script src="contact.js"></script>
 </head>
 <body><main>
-  <div class="top"><img src="icon.png" alt=""><b>FitFlat</b><a href="download.html" id="dlL">Download</a><a href="privacy.html" id="privL">Privacy</a><a href="impressum.html" id="impL">Legal notice</a></div>
+  <div class="top"><img src="icon.png" alt=""><b>FitFlat</b><a href="download.html" id="dlL">Download</a><a href="terms.html" id="termsTop">Terms</a><a href="privacy.html" id="privL">Privacy</a><a href="impressum.html" id="impL">Legal notice</a></div>
   <h1 id="h">Buy a FitFlat licence</h1>
   <p class="sub" id="lead">Choose the licence and how many you need. We send you an offer and the invoice by email; after payment you get your licence file. Buy once and keep using it; a year of updates is included.</p>
   <form id="f" novalidate>
@@ -114,4 +114,5 @@ button.send{ font:inherit; font-weight:600; border:0; border-radius:10px; paddin
     err.innerHTML = esc(T.fail) + (C.email ? `<a href="mailto:${esc(C.email)}?subject=${encodeURIComponent('FitFlat: ' + summary)}&body=${encodeURIComponent(message)}">${esc(C.email)}</a>.` : '…'); });
 })();
 </script>
+<script>if ((navigator.language || "").toLowerCase().startsWith("de")) document.getElementById("termsTop").textContent = "Nutzungsbedingungen";</script>
 </body></html>

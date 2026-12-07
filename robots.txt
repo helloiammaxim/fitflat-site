@@ -1,3 +1,3 @@
 User-agent: *
-Disallow: /ffx.bin
+Disallow: /app.bin
 Disallow: /access.json
