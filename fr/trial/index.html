@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essayez FitFlat pendant 14 jours</title>
+<meta name="description" content="Essayez FitFlat pendant 14 jours : toutes les fonctions, 3 de vos modèles 3D et 1 export par modèle. Demandez ici votre licence d’essai.">
+<link rel="canonical" href="https://fitflat.app/fr/trial/">
+<link rel="alternate" hreflang="en" href="https://fitflat.app/trial/">
+<link rel="alternate" hreflang="de" href="https://fitflat.app/de/trial/">
+<link rel="alternate" hreflang="es" href="https://fitflat.app/es/trial/">
+<link rel="alternate" hreflang="it" href="https://fitflat.app/it/trial/">
+<link rel="alternate" hreflang="fr" href="https://fitflat.app/fr/trial/">
+<link rel="alternate" hreflang="nl" href="https://fitflat.app/nl/trial/">
+<link rel="alternate" hreflang="x-default" href="https://fitflat.app/trial/">
+<link rel="icon" href="/assets/icon.png">
+<link rel="preload" href="/assets/google-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Google Sans";src:url(/assets/google-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Climate Crisis";src:url(/assets/climate.woff2) format("woff2");font-display:swap}
+:root{--ink:#12161b;--mute:#485360;--line:#8b97a4;--blue:#007aff;--link:#0056b8;color-scheme:light}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#e4e8ed;color:var(--ink);font:400 18px/1.5 "Google Sans",system-ui,sans-serif}h1,h2,p{margin:0}a{color:var(--link)}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.w{width:min(980px,100% - 40px);margin-inline:auto}header{background:#11151a;padding-block:22px}header .w{display:flex;align-items:center}
+.logo{display:flex;align-items:center;gap:13px;color:#fff;text-decoration:none;font:400 27px/1 "Climate Crisis","Google Sans",sans-serif}.logo img{height:52px;width:auto}
+main{padding-block:clamp(44px,6vw,84px)}main .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(36px,5vw,80px);align-items:start}
+h1{font-size:clamp(34px,4.3vw,52px);line-height:1.06;letter-spacing:-.035em;font-weight:600;text-wrap:balance}.lead{margin-top:20px;font-size:20px;text-wrap:pretty}
+ul{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:16px}li b{display:block;font-weight:600;font-size:20px}li span{color:var(--mute)}
+form,.done{display:grid;gap:20px}label{display:grid;gap:7px;font-weight:500}label small{font-weight:400;font-size:16px;color:var(--mute)}
+input{width:100%;min-height:52px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit}input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #007aff33}input[aria-invalid=true]{border-color:#c62f2f}
+button{justify-self:start;min-height:54px;padding:0 30px;border:0;border-radius:27px;background:var(--blue);color:#fff;font:600 18px/1 "Google Sans",sans-serif;cursor:pointer}button:hover{background:#0067d8}button:disabled{opacity:.6;cursor:progress}
+.note{font-size:16px;color:var(--mute)}.err{color:#b32323;font-weight:500}.err:empty{display:none}.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.done h2{font-size:30px;line-height:1.15;letter-spacing:-.02em;font-weight:600}
+@media(max-width:480px){button{justify-self:stretch}}
+footer{background:#11151a;color:#fff;font-size:16px}footer .w{display:flex;flex-wrap:wrap;gap:6px 26px;padding-block:20px 26px}footer span{margin-right:auto;padding:10px 0}footer a{color:#fff;text-decoration:none;padding:10px 0}footer a:hover{text-decoration:underline}
+</style></head>
+<body>
+<header><div class="w"><a class="logo" href="../" aria-label="Retour à la page d’accueil"><img src="/assets/logo.webp" width="165" height="240" alt=""><span translate="no">FitFlat</span></a></div></header>
+<main><div class="w"><div><h1>Essayez FitFlat pendant 14 jours</h1><p class="lead">Dites-nous où envoyer votre licence d’essai. Vous la recevez par e-mail.</p><ul><li><b>14 jours</b><span>Toutes les fonctions sont incluses.</span></li><li><b>3 modèles</b><span>Utilisez vos propres scans ou modèles 3D.</span></li><li><b>1 export par modèle</b><span>SVG, DXF ou fichier d’impression.</span></li></ul></div>
+<form id="f" novalidate>
+<label>Nom<input id="name" autocomplete="name" maxlength="120"></label>
+<label>E-mail<input id="email" type="email" autocomplete="email" maxlength="200" required></label>
+<label>Entreprise (facultatif)<input id="company" autocomplete="organization" maxlength="120"></label>
+<label>Code machine<input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX-XXXX-XXXX" aria-describedby="ch"><small id="ch">FitFlat l’affiche à l’ouverture de l’application. Vous pouvez aussi l’envoyer plus tard. <a href="../#download">Télécharger FitFlat</a></small></label>
+<input id="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="err" id="err" role="alert"></p>
+<button id="send" type="submit">Demander l’essai</button>
+<p class="note">Nous utilisons ces données uniquement pour votre demande. <a href="/privacy/">Confidentialité</a></p>
+</form></div></main>
+<footer><div class="w"><span>© 2026 Maksym Soldatkin</span><a href="mailto:contact@fitflat.app">contact@fitflat.app</a><a href="/terms/">Conditions</a><a href="/privacy/">Confidentialité</a><a href="/impressum.html">Mentions légales</a></div></footer>
+<script>
+{const W={"noEmail":"Indiquez votre adresse e-mail pour recevoir la licence.","badCode":"Un code machine compte 16 caractères, par exemple 1A2B-3C4D-5E6F-7A8B. Vous pouvez aussi laisser ce champ vide.","sending":"Envoi…","ok":"Merci, nous avons reçu votre demande.","okSub":"Nous envoyons votre licence d’essai à {0}, en général sous deux jours ouvrés.","okNoCode":"Nous répondons à {0}, en général sous deux jours ouvrés. Pour créer la licence, il nous faut encore votre code machine : FitFlat l’affiche à l’ouverture de l’application.","fail":"L’envoi n’a pas fonctionné. Écrivez-nous :"},$=i=>document.getElementById(i),t0=Date.now(),L=document.documentElement.lang;
+// FitFlat itself opens this page with the computer's machine code
+const given=new URLSearchParams(location.search).get('code');if(given)$('code').value=given.slice(0,24);
+const tidy=v=>{const h=v.toUpperCase().replace(/[^0-9A-F]/g,'');return h.length==16?h.match(/.{4}/g).join('-'):v.trim()};
+const bad=(e,t)=>{$('err').textContent=t;e.setAttribute('aria-invalid','true');e.focus()};
+$('f').onsubmit=async ev=>{ev.preventDefault();$('err').textContent='';for(const e of[$('email'),$('code')])e.removeAttribute('aria-invalid');
+ const email=$('email').value.trim(),code=tidy($('code').value),company=$('company').value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return bad($('email'),W.noEmail);
+ if(code&&!/^([0-9A-F]{4}-){3}[0-9A-F]{4}$/.test(code))return bad($('code'),W.badCode);
+ const message='14-day trial request\nCompany: '+(company||'-')+'\nMachine code: '+(code||'not given yet')+'\nLanguage: '+L,b=$('send'),was=b.textContent;b.disabled=true;b.textContent=W.sending;let r=null;
+ try{const c=await(await fetch('/support.json',{cache:'no-store'})).json(),q=await fetch(c.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic:'licence',name:$('name').value.trim(),email,message,licence:'',app:'website, trial',os:navigator.platform||'',lang:L=='de'?'de':'en',hp:$('hp').value,ms:Math.max(Date.now()-t0,given?2500:0)})});r=await q.json()}catch(e){}
+ b.disabled=false;b.textContent=was;
+ if(r&&r.ok){const d=document.createElement('div');d.className='done';d.setAttribute('role','status');const h=document.createElement('h2'),p=document.createElement('p');h.textContent=W.ok;p.textContent=(code?W.okSub:W.okNoCode).replace('{0}',email);d.append(h,p);$('f').replaceWith(d);d.scrollIntoView({block:'center'});return}
+ const e=$('err');e.textContent=W.fail+' ';const a=document.createElement('a');a.href='mailto:contact@fitflat.app?subject='+encodeURIComponent('FitFlat trial')+'&body='+encodeURIComponent(message);a.textContent='contact@fitflat.app';e.append(a)}}
+</script>
+</body></html>

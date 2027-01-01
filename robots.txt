@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /app/*.bin
+Disallow: /app/access.json
+Sitemap: https://fitflat.app/sitemap.xml

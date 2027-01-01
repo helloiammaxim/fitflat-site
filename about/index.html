@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPF and decal pattern software for 3D scans | FitFlat</title>
+<meta name="description" content="FitFlat is pattern software for paint protection film (PPF) and decals. Draw on a 3D scan, see where the film stretches and export SVG or DXF for your plotter.">
+<link rel="canonical" href="https://fitflat.app/about/">
+<link rel="alternate" hreflang="en" href="https://fitflat.app/about/">
+<link rel="alternate" hreflang="de" href="https://fitflat.app/de/about/">
+<link rel="alternate" hreflang="es" href="https://fitflat.app/es/about/">
+<link rel="alternate" hreflang="it" href="https://fitflat.app/it/about/">
+<link rel="alternate" hreflang="fr" href="https://fitflat.app/fr/about/">
+<link rel="alternate" hreflang="nl" href="https://fitflat.app/nl/about/">
+<link rel="alternate" hreflang="x-default" href="https://fitflat.app/about/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FitFlat"><meta property="og:title" content="PPF and decal pattern software for 3D scans | FitFlat"><meta property="og:description" content="FitFlat is pattern software for paint protection film (PPF) and decals. Draw on a 3D scan, see where the film stretches and export SVG or DXF for your plotter."><meta property="og:url" content="https://fitflat.app/about/"><meta property="og:image" content="https://fitflat.app/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.png">
+<link rel="preload" href="/assets/google-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/climate.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Google Sans";src:url(/assets/google-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Climate Crisis";src:url(/assets/climate.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#1f242b;color:#fff;font:400 19px/1.5 "Google Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}a{color:#fff}:focus-visible{outline:3px solid #4aa5ff;outline-offset:3px}
+.intro{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding-top:3svh}
+.slogo{width:min(52svh,88vw,520px);height:auto;aspect-ratio:1;display:block;margin-bottom:-6px;touch-action:pan-y}.slogo.live{cursor:grab}.slogo.live.grab{cursor:grabbing}
+.sword{margin:10px 0 6px;font:400 clamp(40px,10vw,76px)/1 "Climate Crisis","Google Sans",sans-serif}.sline{font-size:21px;font-weight:600;letter-spacing:-.01em;padding-inline:20px}
+.x{position:fixed;z-index:2;right:20px;top:20px;width:46px;height:46px;border-radius:50%;background:#4a515c;display:grid;place-items:center}.x:hover{background:#5c6470}
+main{width:min(1040px,100% - 40px);margin:clamp(64px,10svh,110px) auto 0}
+h1{font-size:clamp(34px,4.5vw,54px);line-height:1.06;letter-spacing:-.035em;font-weight:600;text-wrap:balance;max-width:17em}
+.lead{font-size:clamp(20px,1.9vw,24px);line-height:1.45;color:#e2e6ec;margin-top:22px;max-width:34em;text-wrap:pretty}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(36px,4vw,52px) 72px;margin-top:clamp(52px,6vw,80px)}
+h2{font-size:25px;line-height:1.2;letter-spacing:-.015em;font-weight:600}.facts p{margin-top:10px;color:#d5dbe4;text-wrap:pretty}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;min-width:224px;padding:0 26px;border-radius:27px;background:#007aff;font:600 18px/1.1 "Google Sans",sans-serif;text-decoration:none;margin-top:clamp(48px,5vw,68px)}.b:hover{background:#0067d8}
+footer{width:min(1040px,100% - 40px);margin:clamp(64px,8vw,110px) auto 0;border-top:1.5px solid #ffffff52;padding-block:24px 32px;display:flex;flex-wrap:wrap;gap:6px 26px;font-size:16px}footer span{margin-right:auto;padding:10px 0}footer a{text-decoration:none;padding:10px 0}footer a:hover{text-decoration:underline}
+@media(max-width:480px){.b{width:100%}}
+/* while the logo peels out of the white sheet, the words wait; without the animation everything is there at once */
+@media(prefers-reduced-motion:no-preference){.play .sword,.play .sline,.play main,.play footer{animation:in .6s ease both}.play .sword{animation-delay:4.7s}.play .sline{animation-delay:5.2s}.play main,.play footer{animation-delay:3.4s}@keyframes in{from{opacity:0;transform:translateY(12px)}}}
+</style></head>
+<body>
+<a class="x" href="../" aria-label="Back to the main page"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+<div class="intro" id="introPage"><canvas class="slogo" id="introLogo" width="720" height="720" aria-hidden="true"></canvas>
+<p class="sword" translate="no">FitFlat</p>
+<p class="sline">Draw in 3D. Export flat. Done.</p></div>
+<main><h1>Pattern software for protection film and decals</h1><p class="lead">FitFlat turns a 3D model into patterns you can cut. Draw the shape right on the model, and FitFlat unwraps it into a flat piece at real size. No paper templates needed.</p>
+<div class="facts"><section><h2>Who is it for?</h2><p>Shops that install paint protection film (PPF), wrap shops, bike shops and decal makers. Use it for bike frames, motorcycles, helmets, car parts, boats and machines. If you can scan it, you can make film for it.</p></section>
+<section><h2>What do you need?</h2><p>A 3D scan or a 3D model of the part. FitFlat opens GLB, OBJ, STL, FBX, PLY and 3MF files, and point clouds from a 3D scanner.</p></section>
+<section><h2>Will the film fit?</h2><p>On curved parts, film has to stretch or it folds. FitFlat shows you where, in colour. So you can add a notch or a cut before you waste any film.</p></section>
+<section><h2>What do you get?</h2><p>An SVG or DXF file at real size for your plotter. Save the project, and the pattern is ready when the same part comes in again.</p></section>
+<section><h2>Where does it run?</h2><p>In your browser and as an app for Mac and Windows. Your scans, models and patterns stay on your computer.</p></section>
+<section><h2>How can you try it?</h2><p>Ask us for a 14-day trial. You can test every feature on 3 of your own models, with 1 export each.</p></section></div>
+<a class="b" href="../trial/">Get a 14-day trial</a></main>
+<footer><span>© 2026 Maksym Soldatkin</span><a href="mailto:contact@fitflat.app">contact@fitflat.app</a><a href="/manual/">Manual</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/impressum.html">Legal notice</a></footer>
+<script src="/assets/three-r147.min.js"></script><script src="/assets/intro.js"></script>
+<script>if(window.FFIntro)FFIntro()</script>
+</body></html>
